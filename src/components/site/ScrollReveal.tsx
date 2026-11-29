@@ -21,6 +21,13 @@ const STAGGER_GROUPS = [
   ".faq-list",
   ".point-list",
   ".contact-methods",
+  ".svc-steps",
+  ".svc-checks",
+  ".svc-cards",
+  ".svc-more-grid",
+  ".svc-faq-list",
+  ".svc-related-list",
+  ".about-expertise-list",
 ];
 
 /** Single elements that rise into place as their section arrives. */
@@ -32,6 +39,15 @@ const SINGLE_REVEALS = [
   ".closing-inner > *",
   ".cta-copy > *",
   ".cta-brand",
+  ".svc-block-index",
+  ".svc-block-lead",
+  ".svc-intro-inner > *",
+  ".svc-statement-inner > *",
+  ".svc-closing-inner > *",
+  ".svc-faq-header .svc-eyebrow",
+  ".about-closing-line",
+  ".about-closing .button",
+  ".svc-related-title",
 ];
 
 const HERO_SEQUENCE = [
@@ -44,6 +60,11 @@ const HERO_SEQUENCE = [
   ".contact-methods",
   ".contact-office",
   ".contact-form-card",
+  ".svc-breadcrumb",
+  ".svc-hero-kicker",
+  ".svc-hero-lead",
+  ".svc-hero-actions",
+  ".svc-glance",
 ];
 
 const EASE = "expo.out";
@@ -86,7 +107,7 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
         gsap.ticker.lagSmoothing(0);
 
         // Hero: a soft staggered entrance on load.
-        const hero = root.querySelector<HTMLElement>(".home-hero, .page-hero");
+        const hero = root.querySelector<HTMLElement>(".home-hero, .page-hero, .svc-hero");
         if (hero) {
           const heroItems = HERO_SEQUENCE.flatMap((selector) =>
             gsap.utils.toArray<HTMLElement>(hero.querySelectorAll(selector)),
@@ -109,7 +130,7 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
           });
 
           // Hero copy drifts and fades gently as it scrolls away.
-          gsap.to(hero.querySelectorAll(".home-hero-inner, .page-hero-inner"), {
+          gsap.to(hero.querySelectorAll(".home-hero-inner, .page-hero-inner, .svc-hero-inner"), {
             yPercent: -12,
             opacity: 0.85,
             ease: "none",
@@ -136,7 +157,7 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
           });
 
         const sections = gsap.utils.toArray<HTMLElement>(
-          "section:not(.home-hero):not(.page-hero):not(.scroll-story)",
+          "section:not(.home-hero):not(.page-hero):not(.svc-hero):not(.about-hero):not(.scroll-story)",
           root,
         );
 
@@ -182,6 +203,93 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
               overwrite: true,
             }),
         });
+
+        // About page: its own choreography on top of the shared reveals.
+        const aboutHero = root.querySelector<HTMLElement>(".about-hero");
+        if (aboutHero) {
+          const intro = gsap.timeline({ defaults: { ease: EASE, duration: 1.3 }, delay: 0.05 });
+          intro
+            .from(aboutHero.querySelectorAll(".about-breadcrumb, .about-eyebrow"), { opacity: 0, y: 24, stagger: 0.08 })
+            .from(aboutHero.querySelector(".about-eyebrow-rule"), { scaleX: 0, transformOrigin: "right center", duration: 1 }, "<0.2")
+            .from(aboutHero.querySelector("h1"), { opacity: 0, y: 46, duration: 1.4 }, "<0.05")
+            .from(aboutHero.querySelector(".about-hero-side"), { opacity: 0, x: -40, duration: 1.4 }, "<0.15")
+            .from(aboutHero.querySelector(".about-hero-logo"), { opacity: 0, scale: 0.8, rotate: -8, duration: 1.4 }, "<0.1")
+            .from(aboutHero.querySelectorAll(".about-hero-side p"), { opacity: 0, y: 20, stagger: 0.1 }, "<0.2");
+
+          gsap.from(aboutHero.querySelectorAll(".brand-motif"), { opacity: 0, scale: 0.9, duration: 2, ease: EASE, delay: 0.2 });
+
+          // The title and the side column part slightly as the band scrolls away.
+          gsap.to(aboutHero.querySelector(".about-hero-copy"), {
+            yPercent: -18,
+            opacity: 0.7,
+            ease: "none",
+            scrollTrigger: { trigger: aboutHero, start: "top top", end: "bottom top", scrub: true },
+          });
+          gsap.to(aboutHero.querySelector(".about-hero-side"), {
+            yPercent: -8,
+            ease: "none",
+            scrollTrigger: { trigger: aboutHero, start: "top top", end: "bottom top", scrub: true },
+          });
+        }
+
+        const bento = root.querySelector<HTMLElement>(".about-bento");
+        if (bento) {
+          const cards = gsap.utils.toArray<HTMLElement>(bento.querySelectorAll(".about-card"));
+          // Cards rise and tilt into place, one after another, as the grid arrives.
+          gsap.from(cards, {
+            opacity: 0,
+            y: 70,
+            scale: 0.94,
+            rotateX: 8,
+            transformPerspective: 900,
+            transformOrigin: "50% 100%",
+            duration: 1.3,
+            ease: EASE,
+            stagger: 0.12,
+            scrollTrigger: { trigger: bento, start: "top 85%", once: true },
+            clearProps: "transform",
+          });
+
+          // The gradient edge on the group card draws itself in.
+          const edge = bento.querySelector<HTMLElement>(".about-card-group");
+          if (edge) {
+            gsap.fromTo(
+              edge,
+              { "--edge-scale": 0 },
+              { "--edge-scale": 1, duration: 1.2, ease: EASE, scrollTrigger: { trigger: edge, start: "top 85%", once: true } },
+            );
+          }
+
+          // 15+ counts up when the leader card comes into view.
+          const stat = bento.querySelector<HTMLElement>(".about-stat bdi");
+          if (stat) {
+            stat.textContent = "0+";
+            const counter = { value: 0 };
+            gsap.to(counter, {
+              value: 15,
+              duration: 1.6,
+              ease: "power3.out",
+              scrollTrigger: { trigger: stat, start: "top 85%", once: true },
+              onUpdate: () => { stat.textContent = `${Math.round(counter.value)}+`; },
+            });
+          }
+        }
+
+        const aboutClosing = root.querySelector<HTMLElement>(".about-closing");
+        if (aboutClosing) {
+          // The Q turns into place as the closing line scrolls up.
+          gsap.fromTo(
+            aboutClosing.querySelector(".about-closing-mark"),
+            { rotate: -120, scale: 0.6, opacity: 0 },
+            {
+              rotate: 0,
+              scale: 1,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: { trigger: aboutClosing, start: "top bottom", end: "center center", scrub: 0.6 },
+            },
+          );
+        }
 
         // Reading progress in the brand gradient under the header.
         const progress = document.querySelector<HTMLElement>(".scroll-progress");
