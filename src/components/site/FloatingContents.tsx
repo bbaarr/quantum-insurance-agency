@@ -15,8 +15,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { businessBasePath, businessSubpages } from "@/lib/business-content";
 import { orderedServicePages, siteRoutes } from "@/lib/site-content";
+import { subpagesFor } from "@/lib/subpages";
 
 /**
  * The menu follows the requested order: About, then the six areas in the same
@@ -25,19 +25,20 @@ import { orderedServicePages, siteRoutes } from "@/lib/site-content";
 interface MenuRoute {
   href: string;
   label: string;
-  /** Pages shown when this entry is opened (ביטוחי עסקים and its subcategories). */
+  /** Pages shown when this entry is opened (an area's main page and its subpages). */
   children?: { href: string; label: string }[];
 }
 
 const serviceRoutes: MenuRoute[] = orderedServicePages.map((service) => {
   const href = `/services/${service.slug}`;
-  if (href !== businessBasePath) return { href, label: service.navTitle };
+  const subpages = subpagesFor(service.slug);
+  if (subpages.length === 0) return { href, label: service.navTitle };
   return {
     href,
     label: service.navTitle,
     children: [
       { href, label: "עמוד ראשי" },
-      ...businessSubpages.map((page) => ({ href: `${href}/${page.slug}`, label: page.navTitle })),
+      ...subpages.map((page) => ({ href: `${href}/${page.slug}`, label: page.navTitle })),
     ],
   };
 });

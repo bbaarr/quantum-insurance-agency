@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceTemplate from "@/components/site/ServiceTemplate";
-import { businessBasePath, businessSubpages } from "@/lib/business-content";
 import { servicePages } from "@/lib/site-content";
+import { subpagesByService } from "@/lib/subpages";
 
 interface SubpageRouteProps {
   params: Promise<{ slug: string; sub: string }>;
 }
 
-const business = servicePages.find((service) => service.slug === "business-insurance");
-
-/** Only ביטוחי עסקים has subcategory pages. */
+/** Only areas listed in subpagesByService (business, personal) have pages under them. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return businessSubpages.map((page) => ({ slug: "business-insurance", sub: page.slug }));
+  return Object.entries(subpagesByService).flatMap(([slug, pages]) =>
+    pages.map((page) => ({ slug, sub: page.slug })),
+  );
 }
 
 function findPage(slug: string, sub: string) {
-  if (slug !== "business-insurance") return undefined;
-  return businessSubpages.find((page) => page.slug === sub);
+  return subpagesByService[slug]?.find((page) => page.slug === sub);
 }
 
 export async function generateMetadata({ params }: SubpageRouteProps): Promise<Metadata> {
@@ -40,33 +39,40 @@ export async function generateMetadata({ params }: SubpageRouteProps): Promise<M
   };
 }
 
-export default async function BusinessSubpage({ params }: SubpageRouteProps) {
+const relatedTitles: Record<string, string> = {
+  "business-insurance": "פתרונות עסקיים נוספים",
+  "personal-insurance": "ביטוחי פרט נוספים",
+};
+
+export default async function ServiceSubpage({ params }: SubpageRouteProps) {
   const { slug, sub } = await params;
   const page = findPage(slug, sub);
+  const parent = servicePages.find((service) => service.slug === slug);
 
-  if (!page || !business) notFound();
+  if (!page || !parent) notFound();
 
+  const basePath = `/services/${parent.slug}`;
   const related = [
-    { href: businessBasePath, label: "כל ביטוחי העסקים" },
-    ...businessSubpages
+    { href: basePath, label: `עמוד ראשי – ${parent.navTitle}` },
+    ...(subpagesByService[slug] ?? [])
       .filter((item) => item.slug !== page.slug)
-      .map((item) => ({ href: `${businessBasePath}/${item.slug}`, label: item.navTitle })),
+      .map((item) => ({ href: `${basePath}/${item.slug}`, label: item.navTitle })),
   ];
 
   return (
     <ServiceTemplate
       breadcrumbs={[
         { href: "/", label: "עמוד הבית" },
-        { href: businessBasePath, label: business.navTitle },
+        { href: basePath, label: parent.navTitle },
         { label: page.navTitle },
       ]}
-      closing={business.closing}
-      contactHref={`/contact?service=${business.slug}`}
+      closing={parent.closing}
+      contactHref={`/contact?service=${parent.slug}`}
       faq={page.faq}
       intro={page.intro}
-      kicker={page.tagline ?? business.navTitle}
+      kicker={page.tagline ?? parent.navTitle}
       lists={page.lists}
-      related={{ title: "פתרונות עסקיים נוספים", links: related }}
+      related={{ title: relatedTitles[slug] ?? "נושאים נוספים", links: related }}
       title={page.title}
     />
   );

@@ -1,19 +1,18 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
-import { businessBasePath, businessSubpages } from "@/lib/business-content";
 import { siteRoutes } from "@/lib/site-content";
+import { subpagesByService } from "@/lib/subpages";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = await siteUrl();
 
   // The About page follows the home page, as it does in the menu.
-  // Business subcategory pages follow their parent page.
+  // Subpages (business, personal) follow their parent page.
   const routes = siteRoutes.flatMap((route) => {
     if (route.href === "/") return [route, { href: "/about", label: "אודות" }];
-    if (route.href === businessBasePath) {
-      return [route, ...businessSubpages.map((page) => ({ href: `${businessBasePath}/${page.slug}`, label: page.navTitle }))];
-    }
-    return [route];
+    const slug = route.href.startsWith("/services/") ? route.href.slice("/services/".length) : "";
+    const subpages = subpagesByService[slug] ?? [];
+    return [route, ...subpages.map((page) => ({ href: `${route.href}/${page.slug}`, label: page.navTitle }))];
   });
 
   return routes.map((route, index) => ({
