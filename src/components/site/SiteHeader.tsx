@@ -1,34 +1,31 @@
 import Link from "next/link";
 import QuantumLogo from "@/components/brand/QuantumLogo";
-import FloatingContents from "@/components/site/FloatingContents";
-import { servicePages } from "@/lib/site-content";
+import { orderedServicePages } from "@/lib/site-content";
 
-interface SiteHeaderProps {
-  sections: { id: string; label: string }[];
-}
-
-export default function SiteHeader({ sections }: SiteHeaderProps) {
+export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <Link aria-label="קוואנטום — לעמוד הבית" className="header-logo" href="/">
-          <QuantumLogo layout="wordmark" tone="dark" />
+          <QuantumLogo layout="inline" tone="dark" />
         </Link>
 
         <nav aria-label="ניווט ראשי" className="primary-navigation">
-          {servicePages.map((service) => (
+          <Link href="/about">אודות</Link>
+          {orderedServicePages.map((service) => (
             <Link href={`/services/${service.slug}`} key={service.slug}>{service.navTitle}</Link>
           ))}
+          <Link href="/consultation">מתייעצים עם QUANTUM</Link>
         </nav>
 
-        <div className="header-actions">
-          <Link className="button button-ink header-cta" href="/contact">
-            לתיאום פגישה
-          </Link>
-          <FloatingContents sections={sections} />
-        </div>
+        <Link className="button button-ink header-cta" href="/contact">
+          להשארת פרטים
+        </Link>
       </div>
       <span aria-hidden="true" className="scroll-progress" />
     </header>
   );
 }
+
+
+

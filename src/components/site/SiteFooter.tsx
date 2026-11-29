@@ -7,8 +7,6 @@ import {
   officePhone,
   officePhoneHref,
   servicePages,
-  whatsappDisplay,
-  whatsappHref,
 } from "@/lib/site-content";
 
 export default function SiteFooter() {
@@ -32,23 +30,24 @@ export default function SiteFooter() {
           <p className="footer-label">דברו איתנו</p>
           <a href={`tel:${officePhoneHref}`}><bdi dir="ltr">{officePhone}</bdi></a>
           <a href={`mailto:${contactEmail}`}><bdi dir="ltr">{contactEmail}</bdi></a>
-          <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
-            <span lang="en">WhatsApp</span> <bdi dir="ltr">{whatsappDisplay}</bdi>
-            <span className="sr-only"> (נפתח בחלון חדש)</span>
-          </a>
         </div>
 
         <div className="footer-column">
-          <p className="footer-label">המשרד</p>
+          <p className="footer-label">כתובת המשרד</p>
           <p>{officeAddress}</p>
         </div>
       </div>
 
+      <nav aria-label="מידע ושירותים נוספים" className="content-shell footer-legal-links">
+        <Link href="/consultation">מתייעצים עם QUANTUM</Link>
+        <Link href="/articles">מאמרים</Link>
+        <Link href="/service-charter">אמנת השירות</Link>
+        <Link href="/privacy">מדיניות פרטיות</Link>
+        <Link href="/accessibility">הצהרת נגישות</Link>
+      </nav>
+
       <div className="content-shell footer-base">
         <p>{companyName}</p>
-        <nav aria-label="מידע משפטי ונגישות" className="footer-legal">
-          <Link href="/accessibility">הצהרת נגישות</Link>
-        </nav>
         <p>
           תכנון פיננסי והשקעות אינם מבטיחים תשואה או הכנסה עתידית. הכיסוי הביטוחי נקבע לפי תנאי הפוליסה שהונפקה, והוא כפוף לחיתום ולהוראות הדין.
         </p>
@@ -56,3 +55,4 @@ export default function SiteFooter() {
     </footer>
   );
 }
+

@@ -14,12 +14,21 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { siteRoutes } from "@/lib/site-content";
+import { orderedServicePages, siteRoutes } from "@/lib/site-content";
 
-/** The About page sits next to the home page in the menu. */
-const navigationRoutes = siteRoutes.flatMap((route) =>
-  route.href === "/" ? [route, { href: "/about", label: "אודות" }] : [route],
-);
+/**
+ * The menu follows the requested order: About, then the six areas in the same
+ * order as the home page, then every other page.
+ */
+const serviceRoutes = orderedServicePages.map((service) => ({
+  href: `/services/${service.slug}`,
+  label: service.navTitle,
+}));
+const navigationRoutes = [
+  { href: "/about", label: "אודות" },
+  ...serviceRoutes,
+  ...siteRoutes.filter((route) => route.href !== "/about" && !route.href.startsWith("/services/")),
+];
 
 interface FloatingContentsProps {
   sections: { id: string; label: string }[];
@@ -92,3 +101,4 @@ export default function FloatingContents({ sections }: FloatingContentsProps) {
     </Sheet>
   );
 }
+

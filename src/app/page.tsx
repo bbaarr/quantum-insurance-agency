@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft } from "lucide-react";
 import BrandMotif from "@/components/brand/BrandMotif";
 import QuantumLogo from "@/components/brand/QuantumLogo";
-import ScrollStory from "@/components/site/ScrollStory";
 import SiteFrame from "@/components/site/SiteFrame";
 import SolutionsStrip from "@/components/site/SolutionsStrip";
-import { homeFaq, homeSections, officePhone, officePhoneHref, servicePages } from "@/lib/site-content";
-import "./home-hero.css";
+import { homeSections, orderedServicePages } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "קוואנטום | ביטוח, פנסיה ותכנון פיננסי",
   description:
-    "קוואנטום סוכנות לביטוח: תכנון פיננסי לרווחת המשפחה, תכנון פנסיוני, תכנון פרישה, ביטוחי פרט וסיכונים וביטוח אלמנטרי.",
+    "קוואנטום סוכנות לביטוח: תכנון פיננסי, פנסיוני ופרישה, ביטוחי פרט, עסקים, רכוש וחבויות למשפחות ולעסקים.",
   openGraph: {
     title: "קוואנטום | ביטוח, פנסיה ותכנון פיננסי",
     description: "תכנון פיננסי, פנסיוני וביטוחי למשפחות ולעסקים.",
@@ -22,8 +20,25 @@ export const metadata: Metadata = {
   },
 };
 
-/** "How we approach the process", from Quantum's financial planning copy. */
-const approach = servicePages[0].lists[0].items;
+/** The four-step approach, as given on the reference text. */
+const approachSteps = [
+  {
+    label: "מכירים ומבינים",
+    text: "לומדים להכיר אתכם, את הפעילות העסקית או האישית, הצרכים, המטרות והסיכונים.",
+  },
+  {
+    label: "מנתחים את התמונה",
+    text: "בוחנים את המצב הקיים, הכיסויים, החשיפות והפערים, ומזהים הזדמנויות לשיפור.",
+  },
+  {
+    label: "בונים את הפתרון",
+    text: "מגבשים פתרונות מותאמים מתוך מגוון רחב של חברות ביטוח, מוצרים ואפיקים פיננסיים.",
+  },
+  {
+    label: "מלווים לאורך הדרך",
+    text: "ממשיכים ללוות, לעדכן ולדייק את הפתרונות בהתאם לשינויים, לצרכים ולאירועי החיים והעסק.",
+  },
+];
 
 export default function Home() {
   return (
@@ -35,21 +50,26 @@ export default function Home() {
             alt="מגדל זכוכית וקו עירוני באור בוקר בהיר"
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 760px) 100vw, 58vw"
             src="/quantum-skyline.webp"
           />
         </figure>
         <div className="content-shell home-hero-inner">
           <p className="kicker">לא עוד סוכנות ביטוח. בית של פתרונות.</p>
-          <h1>כל הסיכונים.<br />כל הפתרונות.<br />כתובת אחת.</h1>
+          <h1>
+            כל הסיכונים.
+            <br />
+            כל הפתרונות.
+            <br />
+            כתובת אחת.
+          </h1>
           <p className="lead">
-            מעטפת ביטוחית ופיננסית מקיפה לעסקים, לארגונים ולקוחות פרטיים. שילוב של מומחיות, ניסיון וגישה למגוון רחב של פתרונות בכל ענפי הביטוח, המאפשרים לנו להתאים לכל לקוח את המענה הנכון עבורו.
+            מעטפת ביטוחית ופיננסית מקיפה לעסקים, לארגונים וללקוחות פרטיים. שילוב של מומחיות, ניסיון וגישה למגוון רחב של פתרונות בכל ענפי הביטוח, המאפשרים לנו להתאים לכל לקוח את המענה הנכון עבורו.
           </p>
           <div className="hero-actions">
-            <Link className="button button-ink" href="/contact">לתיאום פגישה</Link>
-            <a className="button button-quiet" href={`tel:${officePhoneHref}`}>
-              <bdi dir="ltr">{officePhone}</bdi>
-            </a>
+            <Link className="button button-ink" href="/contact">
+              לצור קשר
+            </Link>
           </div>
         </div>
       </section>
@@ -57,23 +77,48 @@ export default function Home() {
       <section className="section intro-band" aria-labelledby="solutions-heading">
         <div className="content-shell">
           <div className="intro-band-head">
-            <h2 className="intro-band-title" id="solutions-heading">פתרונות ביטוח ופיננסים בכל תחומי החיים.</h2>
+            <h2 className="intro-band-title" id="solutions-heading">
+              פתרונות ביטוח ופיננסים בכל תחומי החיים.
+            </h2>
           </div>
           <SolutionsStrip />
         </div>
       </section>
 
-      <ScrollStory />
+      <section className="section section-ink" id="approach">
+        <div className="content-shell approach-layout">
+          <header className="section-header">
+            <p className="kicker">הגישה שלנו</p>
+            <h2>
+              מתחילים בהבנת הצרכים.
+              <br />
+              מסיימים בפתרון הנכון.
+            </h2>
+            <p>
+              בין אם מדובר בעסק, בארגון או במשפחה – אנחנו משלבים היכרות מעמיקה עם הצרכים, ניתוח מקצועי של הסיכונים ובניית מעטפת ביטוחית ופיננסית מדויקת, וליווי לאורך הדרך.
+            </p>
+          </header>
+          <ol className="approach-steps">
+            {approachSteps.map((step, index) => (
+              <li key={step.label}>
+                <span className="approach-number">{index + 1}</span>
+                <h3>{step.label}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <section className="section" id="services">
         <div className="content-shell">
           <header className="section-header">
             <p className="kicker">תחומי השירות</p>
-            <h2>חמישה תחומים, תמונה אחת.</h2>
+            <h2>שישה תחומים, תמונה אחת.</h2>
           </header>
 
           <ol className="service-index">
-            {servicePages.map((service, index) => (
+            {orderedServicePages.map((service, index) => (
               <li key={service.slug}>
                 <Link className="service-row" href={`/services/${service.slug}`}>
                   <span className="service-row-number">{index + 1}</span>
@@ -87,61 +132,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-ink" id="approach">
-        <div className="content-shell approach-layout">
-          <header className="section-header">
-            <p className="kicker">איך אנחנו ניגשים לתהליך</p>
-            <h2>מתחילים בהקשבה.</h2>
-            <p>
-              תכנון פיננסי הוא תהליך הוליסטי המתחיל בהקשבה ובהבנת התמונה הכלכלית הכוללת שלכם ושל המשפחה, ממשיך בבחינת חלופות ובגיבוש דרך פעולה המתאימה למטרות שלכם.
-            </p>
-          </header>
-          <ol className="approach-steps">
-            {approach.map((step, index) => (
-              <li key={step.label}>
-                <span className="approach-number">{index + 1}</span>
-                <h3>{step.label}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section" id="questions">
-        <div className="content-shell split-layout">
-          <header className="section-header">
-            <p className="kicker">שאלות ותשובות</p>
-            <h2>לפני שנפגשים.</h2>
-          </header>
-          <div className="faq-list">
-            {homeFaq.map((item) => (
-              <details className="faq-item" key={item.question}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="cta-band" id="contact">
+        <BrandMotif className="cta-motif" data-parallax="10" surface="ink" />
         <div className="content-shell cta-band-inner">
-          <div className="cta-copy">
+          <QuantumLogo className="cta-logo" layout="stacked" tone="light" />
+          <div>
             <h2>נשמח להכיר.</h2>
             <p>פגישת היכרות, ונבין יחד מה נכון לבדוק אצלכם.</p>
-            <div className="cta-actions">
-              <Link className="button button-light" href="/contact">לתיאום פגישה</Link>
-              <a className="button button-outline-light" href={`tel:${officePhoneHref}`}>
-                <bdi dir="ltr">{officePhone}</bdi>
-              </a>
-            </div>
           </div>
-          <div className="cta-brand">
-            <QuantumLogo className="cta-logo" layout="stacked" tone="light" />
-          </div>
+          <Link className="button button-light" href="/contact">
+            להשארת פרטים
+            <ArrowUpLeft aria-hidden="true" size={17} strokeWidth={1.8} />
+          </Link>
         </div>
       </section>
     </SiteFrame>
   );
 }
+
+

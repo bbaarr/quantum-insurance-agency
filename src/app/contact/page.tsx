@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
 import BrandMotif from "@/components/brand/BrandMotif";
 import EnquiryEmailForm from "@/components/contact/EnquiryEmailForm";
 import SiteFrame from "@/components/site/SiteFrame";
@@ -11,14 +11,12 @@ import {
   officePhone,
   officePhoneHref,
   servicePages,
-  whatsappDisplay,
-  whatsappHref,
 } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "יצירת קשר | קוואנטום",
   description:
-    "תיאום פגישה עם קוואנטום סוכנות לביטוח: טלפון 077-8888777, office@quantum-ins.co.il, WhatsApp, או טופס פנייה. שדרות ירושלים 3, קרית מוצקין.",
+    "תיאום פגישה עם קוואנטום סוכנות לביטוח: טלפון 077-8888777, office@quantum-ins.co.il, או טופס פנייה. שדרות ירושלים 3, קרית מוצקין.",
   openGraph: {
     title: "יצירת קשר עם קוואנטום",
     description: "פרטי הקשר של קוואנטום וטופס פנייה מקוון.",
@@ -42,46 +40,45 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <BrandMotif className="page-hero-motif" surface="paper" />
         <div className="content-shell contact-layout">
           <div className="contact-intro" id="contact-methods">
+            <nav aria-label="מיקום בעמוד" className="breadcrumb">
+              <Link href="/">עמוד הבית</Link>
+              <span aria-hidden="true">/</span>
+              <span>יצירת קשר</span>
+            </nav>
             <h1>נשמח להכיר.</h1>
             <p className="lead">
               {fromService
-                ? `השאירו פרטים ונחזור אליכם לתיאום פגישה בנושא ${fromService.navTitle}.`
+                ? `השאירו פרטים ונחזור אליכם לתיאום פגישה בנושא ${fromService.navTitle}, או פנו אלינו ישירות.`
                 : "השאירו פרטים ונחזור אליכם לתיאום פגישה, או פנו אלינו ישירות."}
             </p>
-
-            <ul className="contact-methods">
-              <li>
-                <a className="contact-method" href={`tel:${officePhoneHref}`}>
-                  <span className="contact-method-icon"><Phone aria-hidden="true" size={19} strokeWidth={1.7} /></span>
-                  <span className="contact-method-label">טלפון במשרד</span>
-                  <bdi className="contact-method-value" dir="ltr">{officePhone}</bdi>
-                </a>
-              </li>
-              <li>
-                <a className="contact-method" href={whatsappHref} rel="noopener noreferrer" target="_blank">
-                  <span className="contact-method-icon"><MessageCircle aria-hidden="true" size={19} strokeWidth={1.7} /></span>
-                  <span className="contact-method-label" lang="en">WhatsApp</span>
-                  <bdi className="contact-method-value" dir="ltr">{whatsappDisplay}</bdi>
-                  <span className="sr-only"> (נפתח בחלון חדש)</span>
-                </a>
-              </li>
-              <li className="contact-method-wide">
-                <a className="contact-method" href={`mailto:${contactEmail}`}>
-                  <span className="contact-method-icon"><Mail aria-hidden="true" size={19} strokeWidth={1.7} /></span>
-                  <span className="contact-method-label">דוא״ל</span>
-                  <bdi className="contact-method-value" dir="ltr">{contactEmail}</bdi>
-                </a>
-              </li>
-            </ul>
-
-            <div className="contact-office">
-              <span className="contact-method-icon"><MapPin aria-hidden="true" size={19} strokeWidth={1.7} /></span>
+            <dl className="contact-details">
               <div>
-                <p className="contact-method-label">המשרד</p>
-                <p className="contact-office-address">{officeAddress}</p>
-                <p className="contact-office-company">{companyName}</p>
+                <dt>טלפון</dt>
+                <dd>
+                  <a href={`tel:${officePhoneHref}`}><bdi dir="ltr">{officePhone}</bdi></a>
+                </dd>
               </div>
-            </div>
+              <div>
+                <dt>דוא״ל</dt>
+                <dd>
+                  <a href={`mailto:${contactEmail}`}><bdi dir="ltr">{contactEmail}</bdi></a>
+                </dd>
+              </div>
+              <div>
+                <dt>כתובת המשרד</dt>
+                <dd>{officeAddress}</dd>
+              </div>
+            </dl>
+            <aside aria-labelledby="contact-source-note-title" className="information-preface contact-source-note">
+              <h2 id="contact-source-note-title">הערת מקור: פרטי קשר במסמכים שסופקו</h2>
+              <p>
+                במסמך פרטי הקשר ובאמנת השירות מופיעה כתובת המשרד שדרות ירושלים 3, קריית מוצקין; במדיניות הפרטיות ובהצהרת הנגישות מופיעה שדרות ירושלים 1, קריית מוצקין. שתי הגרסאות נשמרות בעמודים שבהם הופיעו.
+              </p>
+              <p>
+                במדיניות הפרטיות מופיעה כתובת הדוא״ל office@quantun-ins.co.il, בעוד שבמסמך פרטי הקשר מופיעה office@quantum-ins.co.il. כתובת הדוא״ל הכללית באתר נשארת office@quantum-ins.co.il. בהצהרת הנגישות מופיע מספר 53-853-6090; באתר הוא מוצג כ־053-853-6090.
+              </p>
+            </aside>
+            <p className="contact-company">{companyName}</p>
           </div>
 
           <div className="contact-form-card" id="enquiry-form">
@@ -94,3 +91,4 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     </SiteFrame>
   );
 }
+
