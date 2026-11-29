@@ -1,0 +1,45 @@
+/* Side menu: ביטוחי עסקים opens to its main page and subcategories. */
+
+.contents-group summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.contents-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.contents-group-chevron {
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.contents-group[open] .contents-group-chevron {
+  transform: rotate(180deg);
+}
+
+.contents-group-items {
+  display: grid;
+  padding-block: 0.25rem 0.5rem;
+  padding-inline-start: 1rem;
+  border-bottom: 1px solid var(--brand-line-on-ink);
+  border-inline-start: 2px solid var(--brand-sky);
+}
+
+.contents-link.contents-sublink {
+  padding-block: 0.5rem;
+  border-bottom: 0;
+  color: var(--brand-grey-on-ink);
+  font-size: 0.95rem;
+}
+
+.contents-link.contents-sublink:hover,
+.contents-link.contents-sublink.is-current {
+  color: var(--brand-sky);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contents-group-chevron {
+    transition: none;
+  }
+}

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import "./contents-group.css";
 import {
   Sheet,
   SheetClose,
@@ -14,17 +15,33 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { businessBasePath, businessSubpages } from "@/lib/business-content";
 import { orderedServicePages, siteRoutes } from "@/lib/site-content";
 
 /**
  * The menu follows the requested order: About, then the six areas in the same
  * order as the home page, then every other page.
  */
-const serviceRoutes = orderedServicePages.map((service) => ({
-  href: `/services/${service.slug}`,
-  label: service.navTitle,
-}));
-const navigationRoutes = [
+interface MenuRoute {
+  href: string;
+  label: string;
+  /** Pages shown when this entry is opened (ביטוחי עסקים and its subcategories). */
+  children?: { href: string; label: string }[];
+}
+
+const serviceRoutes: MenuRoute[] = orderedServicePages.map((service) => {
+  const href = `/services/${service.slug}`;
+  if (href !== businessBasePath) return { href, label: service.navTitle };
+  return {
+    href,
+    label: service.navTitle,
+    children: [
+      { href, label: "עמוד ראשי" },
+      ...businessSubpages.map((page) => ({ href: `${href}/${page.slug}`, label: page.navTitle })),
+    ],
+  };
+});
+const navigationRoutes: MenuRoute[] = [
   { href: "/about", label: "אודות" },
   ...serviceRoutes,
   ...siteRoutes.filter((route) => route.href !== "/about" && !route.href.startsWith("/services/")),
@@ -63,18 +80,45 @@ export default function FloatingContents({ sections }: FloatingContentsProps) {
 
         <nav aria-label="כל עמודי האתר" className="contents-navigation">
           <p className="contents-label">עמודים</p>
-          {navigationRoutes.map((route) => (
-            <SheetClose key={route.href} render={
-              <Link
-                aria-current={pathname === route.href ? "page" : undefined}
-                className={`contents-link${pathname === route.href ? " is-current" : ""}`}
-                href={route.href}
-              />
-            }>
-              <span>{route.label}</span>
-              {pathname === route.href ? <span className="current-indicator">כאן</span> : null}
-            </SheetClose>
-          ))}
+          {navigationRoutes.map((route) => {
+            if (route.children) {
+              const inSection = pathname === route.href || pathname.startsWith(`${route.href}/`);
+              return (
+                <details className="contents-group" key={route.href} open={inSection}>
+                  <summary className={`contents-link contents-group-toggle${inSection ? " is-current" : ""}`}>
+                    <span>{route.label}</span>
+                    <ChevronDown aria-hidden="true" className="contents-group-chevron" size={18} strokeWidth={1.8} />
+                  </summary>
+                  <div className="contents-group-items">
+                    {route.children.map((child) => (
+                      <SheetClose key={child.href} render={
+                        <Link
+                          aria-current={pathname === child.href ? "page" : undefined}
+                          className={`contents-link contents-sublink${pathname === child.href ? " is-current" : ""}`}
+                          href={child.href}
+                        />
+                      }>
+                        <span>{child.label}</span>
+                        {pathname === child.href ? <span className="current-indicator">כאן</span> : null}
+                      </SheetClose>
+                    ))}
+                  </div>
+                </details>
+              );
+            }
+            return (
+              <SheetClose key={route.href} render={
+                <Link
+                  aria-current={pathname === route.href ? "page" : undefined}
+                  className={`contents-link${pathname === route.href ? " is-current" : ""}`}
+                  href={route.href}
+                />
+              }>
+                <span>{route.label}</span>
+                {pathname === route.href ? <span className="current-indicator">כאן</span> : null}
+              </SheetClose>
+            );
+          })}
         </nav>
 
         {sections.length > 0 ? (
