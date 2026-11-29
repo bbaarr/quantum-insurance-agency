@@ -391,7 +391,7 @@ export const homeFaq = [
 
 export const siteRoutes = [
   { href: "/", label: "עמוד הבית" },
-  ...servicePages.map((service) => ({
+  ...orderedServicePages.map((service) => ({
     href: `/services/${service.slug}`,
     label: service.navTitle,
   })),

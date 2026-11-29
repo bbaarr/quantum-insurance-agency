@@ -6,7 +6,7 @@ import {
   officeAddress,
   officePhone,
   officePhoneHref,
-  servicePages,
+  orderedServicePages,
 } from "@/lib/site-content";
 
 export default function SiteFooter() {
@@ -21,7 +21,7 @@ export default function SiteFooter() {
 
         <nav aria-label="תחומי השירות" className="footer-column">
           <p className="footer-label">תחומי השירות</p>
-          {servicePages.map((service) => (
+          {orderedServicePages.map((service) => (
             <Link href={`/services/${service.slug}`} key={service.slug}>{service.navTitle}</Link>
           ))}
         </nav>
@@ -40,7 +40,6 @@ export default function SiteFooter() {
 
       <nav aria-label="מידע ושירותים נוספים" className="content-shell footer-legal-links">
         <Link href="/consultation">מתייעצים עם QUANTUM</Link>
-        <Link href="/articles">מאמרים</Link>
         <Link href="/service-charter">אמנת השירות</Link>
         <Link href="/privacy">מדיניות פרטיות</Link>
         <Link href="/accessibility">הצהרת נגישות</Link>
