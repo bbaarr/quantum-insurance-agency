@@ -28,6 +28,8 @@ const STAGGER_GROUPS = [
   ".svc-faq-list",
   ".svc-related-list",
   ".about-expertise-list",
+  ".solutions-strip",
+  ".information-copy",
 ];
 
 /** Single elements that rise into place as their section arrives. */
@@ -48,6 +50,7 @@ const SINGLE_REVEALS = [
   ".about-closing-line",
   ".about-closing .button",
   ".svc-related-title",
+  ".information-preface",
 ];
 
 const HERO_SEQUENCE = [
@@ -60,6 +63,9 @@ const HERO_SEQUENCE = [
   ".contact-methods",
   ".contact-office",
   ".contact-form-card",
+  ".contact-details > div",
+  ".contact-source-note",
+  ".contact-company",
   ".svc-breadcrumb",
   ".svc-hero-kicker",
   ".svc-hero-lead",
@@ -157,7 +163,7 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
           });
 
         const sections = gsap.utils.toArray<HTMLElement>(
-          "section:not(.home-hero):not(.page-hero):not(.svc-hero):not(.about-hero):not(.scroll-story)",
+          "section:not(.home-hero):not(.page-hero):not(.svc-hero):not(.about-hero):not(.consult):not(.scroll-story)",
           root,
         );
 
@@ -289,6 +295,22 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
               scrollTrigger: { trigger: aboutClosing, start: "top bottom", end: "center center", scrub: 0.6 },
             },
           );
+        }
+
+        // מתייעצים עם QUANTUM: the dark side builds in, the thread draws, the form rises.
+        const consult = root.querySelector<HTMLElement>(".consult");
+        if (consult) {
+          const intro = gsap.timeline({ defaults: { ease: EASE, duration: 1.2 }, delay: 0.05 });
+          intro
+            .from(consult.querySelectorAll(".consult-breadcrumb, .consult-kicker"), { opacity: 0, y: 22, stagger: 0.08 })
+            .from(consult.querySelector("h1"), { opacity: 0, y: 40, duration: 1.4 }, "<0.1")
+            .from(consult.querySelector(".consult-brand"), { opacity: 0, letterSpacing: "0.3em", duration: 1.6 }, "<0.2")
+            .fromTo(consult.querySelector(".consult-steps"), { "--thread-scale": 0 }, { "--thread-scale": 1, duration: 1.4 }, "<0.3")
+            .from(consult.querySelectorAll(".consult-steps li"), { opacity: 0, x: 30, stagger: 0.18 }, "<")
+            .from(consult.querySelector(".consult-form-card"), { opacity: 0, y: 50, scale: 0.97, duration: 1.4 }, 0.35)
+            .from(consult.querySelector(".consult-mark"), { opacity: 0, rotate: -90, scale: 0.6, duration: 1.4 }, 0.4)
+            .from(consult.querySelectorAll(".consult-topics-title, .consult-topic"), { opacity: 0, y: 14, stagger: 0.04, duration: 0.9 }, 0.9)
+            .from(consult.querySelectorAll(".consult-direct li"), { opacity: 0, y: 20, stagger: 0.08, duration: 1 }, 0.8);
         }
 
         // Reading progress in the brand gradient under the header.
