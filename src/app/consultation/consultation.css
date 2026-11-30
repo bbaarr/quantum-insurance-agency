@@ -1,0 +1,342 @@
+/* מתייעצים עם QUANTUM: a two-sided page. The dark side invites and explains,
+   the light side holds the question form. Brand tokens only. */
+
+.consult {
+  background: var(--brand-mist);
+}
+
+.consult-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  min-height: calc(100svh - 4.75rem);
+}
+
+/* ---------- Dark side ---------- */
+
+.consult-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(40rem 28rem at 100% 0%, color-mix(in oklab, var(--brand-indigo) 28%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 0% 100%, color-mix(in oklab, var(--brand-sky) 16%, transparent), transparent 70%),
+    var(--brand-ink);
+  color: var(--brand-paper);
+}
+
+.consult-motif {
+  width: min(30rem, 60vw);
+  bottom: -8rem;
+  left: -9rem;
+  opacity: 0.45;
+}
+
+.consult-mark {
+  position: absolute;
+  top: clamp(1.5rem, 3vw, 2.5rem);
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  width: clamp(2.5rem, 4vw, 3.25rem);
+  height: auto;
+  opacity: 0.9;
+}
+
+.consult-panel-inner {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline-start: auto;
+}
+
+.consult-breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  color: var(--brand-grey-on-ink);
+  font-size: 0.92rem;
+}
+
+.consult-breadcrumb a {
+  transition: color 0.18s var(--ease-out);
+}
+
+.consult-breadcrumb a:hover {
+  color: var(--brand-paper);
+}
+
+.quantum-site .consult-kicker {
+  margin: 0 0 1rem;
+  color: var(--brand-sky);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.quantum-site .consult h1 {
+  max-width: none;
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+  color: var(--brand-paper);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.consult-brand {
+  display: block;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.04em;
+}
+
+/* Three steps joined by a gradient thread. */
+.consult-steps {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+  padding: 0;
+  list-style: none;
+}
+
+.consult-steps::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.95rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--brand-sky), color-mix(in oklab, var(--brand-indigo) 30%, transparent));
+  transform: scaleY(var(--thread-scale, 1));
+  transform-origin: top;
+}
+
+.consult-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.consult-step-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--brand-ink);
+  box-shadow: inset 0 0 0 1.5px var(--brand-sky);
+  color: var(--brand-sky);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.quantum-site .consult-steps h2 {
+  margin: 0.15rem 0 0.25rem;
+  color: var(--brand-paper);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.quantum-site .consult-steps p {
+  max-width: none;
+  margin: 0;
+  color: var(--brand-grey-on-ink);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Topics: each one preselects the form's area. */
+.quantum-site .consult-topics-title {
+  margin: 0 0 0.85rem;
+  color: var(--brand-grey-on-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.consult-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.consult-topic {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--brand-line-on-ink);
+  border-radius: 999px;
+  color: var(--brand-paper);
+  font-size: 0.94rem;
+  transition:
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.consult-topic:hover,
+.consult-topic:focus-visible {
+  border-color: var(--brand-sky);
+  color: var(--brand-sky);
+}
+
+.consult-topic[aria-current="true"] {
+  border-color: transparent;
+  background: var(--brand-gradient);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+
+/* ---------- Light side ---------- */
+
+.consult-form-side {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 5vw, 4.5rem);
+  scroll-margin-top: 5rem;
+}
+
+.consult-form-card {
+  position: relative;
+  width: 100%;
+  max-width: 38rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--brand-line);
+  border-radius: 1.25rem;
+  background: var(--brand-paper);
+  box-shadow: 0 40px 80px -60px color-mix(in oklab, var(--brand-ink) 60%, transparent);
+}
+
+.consult-form-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 1.5rem;
+  top: -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--brand-gradient);
+}
+
+.quantum-site .consult-form-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--brand-blue-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.quantum-site .consult-form-card h2 {
+  margin: 0 0 0.75rem;
+  color: var(--brand-ink);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+
+.quantum-site .consult-form-note {
+  max-width: none;
+  margin: 0 0 1.5rem;
+  color: var(--brand-grey);
+  line-height: 1.7;
+}
+
+.consult-direct {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 38rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.consult-direct a {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: start;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--brand-line);
+  border-radius: 0.9rem;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+  font-size: 0.85rem;
+  transition:
+    border-color 0.2s var(--ease-out),
+    translate 0.2s var(--ease-out);
+}
+
+.consult-direct a:hover,
+.consult-direct a:focus-visible {
+  border-color: var(--brand-silver);
+  translate: 0 -2px;
+}
+
+.consult-direct svg {
+  color: var(--brand-blue-text);
+}
+
+.consult-direct span {
+  color: var(--brand-grey);
+}
+
+.consult-direct bdi {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 960px) {
+  .consult-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .consult-panel-inner {
+    max-width: none;
+    margin: 0;
+  }
+
+  .consult-form-card,
+  .consult-direct {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .consult-direct {
+    grid-template-columns: 1fr;
+  }
+
+  .consult-direct a {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .consult-direct bdi {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consult-direct a,
+  .consult-topic {
+    transition: none;
+  }
+
+  .consult-direct a:hover {
+    translate: none;
+  }
+}
