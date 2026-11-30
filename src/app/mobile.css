@@ -1,0 +1,81 @@
+/* Phone fixes, loaded after quantum-site.css. Everything here applies to
+   narrow screens only; the desktop layout is untouched. */
+
+@media (max-width: 680px) {
+  /* The contents button lived just under the header and floated over the
+     text on every page. On phones it now sits inside the header bar, on the
+     side opposite the logo. */
+  .quantum-site .contents-trigger.contents-trigger {
+    top: calc((4.25rem - 2.8rem) / 2);
+    left: 0.75rem;
+  }
+
+  /* Anchored sections stop below the sticky header instead of under it. */
+  .quantum-site section[id] {
+    scroll-margin-top: 4.75rem;
+  }
+
+  /* Home hero: the building photo was washed out to almost nothing. Keep the
+     text on paper at the top and let the photo show underneath the button. */
+  .quantum-site .home-hero {
+    padding-block: 2.75rem 15rem;
+  }
+
+  .quantum-site .home-hero-image {
+    opacity: 1;
+  }
+
+  .quantum-site .home-hero-image::after {
+    background: linear-gradient(
+      180deg,
+      var(--brand-paper) 0%,
+      color-mix(in oklch, var(--brand-paper) 94%, transparent) 52%,
+      color-mix(in oklch, var(--brand-paper) 35%, transparent) 72%,
+      transparent 100%
+    );
+  }
+
+  .quantum-site .home-hero-image img {
+    object-position: center 70%;
+  }
+
+  .quantum-site .home-hero-inner {
+    align-self: start;
+  }
+
+  .quantum-site .hero-motif {
+    opacity: 0.35;
+  }
+
+  /* The large Q shape sat on top of headings and text in the page heroes. */
+  .quantum-site .page-hero-motif {
+    top: auto;
+    bottom: -7rem;
+    left: -11rem;
+    opacity: 0.25;
+  }
+
+  /* Approach steps: tighter, so four steps don't take three screens. */
+  .quantum-site .approach-steps {
+    row-gap: 1.5rem;
+  }
+
+  .quantum-site .approach-steps li {
+    padding-top: 1.25rem;
+  }
+
+  .quantum-site .approach-number {
+    margin-bottom: 0.5rem;
+    font-size: 2.1rem;
+  }
+
+  /* Closing band: less empty space around a short line. */
+  .quantum-site .cta-band {
+    padding-block: 3.5rem;
+  }
+
+  /* Leave room so the WhatsApp button never covers the last footer lines. */
+  .site-footer {
+    padding-bottom: 5.5rem;
+  }
+}
