@@ -53,8 +53,8 @@ Open your own file for exactly what you do and what you may write.
    `ui` component reads those names.
 3. **Never run `shadcn init`** — it rewrites `globals.css` with a default grey palette
    and injects `next/font/google`.
-4. **Keep `X-Frame-Options: ALLOWALL` in `next.config.ts`** and the preview-runtime
-   `<Script>` in `layout.tsx` — removing either kills the live preview.
+4. **Framing is blocked on purpose** (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) and the
+   site builder's preview-runtime scripts were removed (Dec 2026 security review) — don't add them back.
 5. **At most ONE `page.tsx` may resolve to `/`.** Two route groups with root pages make
    *every* route 500 — and directories cannot be renamed or moved afterwards, so decide
    the tree before writing files.

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import "./quantum-site.css";
 import "./mobile.css";
@@ -27,14 +26,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-dvh antialiased">
         {children}
-        <Script
-          src="https://cdn-chatly.vyro.ai/chatly-make/sites-script/make-preview-runtime.js"
-          strategy="afterInteractive"
-        />
-        <Script
-          src="https://cdn-chatly.vyro.ai/chatly-make/sites-script/heading-override.js"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

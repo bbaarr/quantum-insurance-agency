@@ -16,8 +16,14 @@ const enquiryHits = new Map<string, number[]>();
 
 async function enquiryRateLimited(): Promise<boolean> {
   const h = await headers();
+  // Prefer the address set by the host (Cloudflare / Netlify), which a visitor
+  // cannot fake; X-Forwarded-For is only a last resort.
   const ip =
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+    h.get("cf-connecting-ip") ||
+    h.get("x-nf-client-connection-ip") ||
+    h.get("x-real-ip") ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
   const now = Date.now();
   const recent = (enquiryHits.get(ip) ?? []).filter((t) => now - t < ENQUIRY_WINDOW_MS);
   if (recent.length >= ENQUIRY_MAX_PER_WINDOW) {

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// X-Frame-Options ALLOWALL lets the platform embed the live preview in an iframe.
-// Keep this — removing it breaks the preview pane.
+// Framing is blocked (X-Frame-Options DENY + frame-ancestors 'none'). The old
+// site builder's preview pane relied on ALLOWALL; the site no longer uses it.
 const nextConfig: NextConfig = {
   // Don't advertise the framework/version in every response.
   poweredByHeader: false,
@@ -35,7 +35,8 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [
-          { key: "X-Frame-Options", value: "ALLOWALL" },
+          // No other site may show this one inside a frame (clickjacking).
+          { key: "X-Frame-Options", value: "DENY" },
           // Stop browsers guessing content types (e.g. running an upload as script).
           { key: "X-Content-Type-Options", value: "nosniff" },
           // Don't leak full URLs (with query strings) to other sites.
@@ -55,7 +56,7 @@ const nextConfig: NextConfig = {
           // the platform preview has to frame the site.)
           {
             key: "Content-Security-Policy",
-            value: "base-uri 'self'; object-src 'none'; form-action 'self'",
+            value: "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'",
           },
         ],
       },
