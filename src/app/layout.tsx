@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import "./quantum-site.css";
 import "./mobile.css";
+import "./ux.css";
 
 export const metadata: Metadata = {
   title: "קוואנטום | ביטוח, פנסיה ותכנון פיננסי",
