@@ -2,7 +2,6 @@
 
 import "server-only";
 import { headers } from "next/headers";
-import { sendEmail } from "@/lib/email";
 import { servicePages } from "@/lib/site-content";
 
 /**
@@ -56,16 +55,50 @@ function readText(formData: FormData, field: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function escapeHtml(value: string): string {
-  const entities: Record<string, string> = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  };
+/**
+ * Enquiries are delivered by Formspree, which emails them to the office.
+ * The form address (https://formspree.io/f/<id>) is a setting, FORMSPREE_ENDPOINT,
+ * so it never has to live in the code. Sent from the server, after validation
+ * and the rate limit above.
+ */
+function formspreeEndpoint(): string | null {
+  const endpoint = process.env.FORMSPREE_ENDPOINT ?? process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "";
+  try {
+    const url = new URL(endpoint);
+    const ok = url.protocol === "https:" && url.hostname === "formspree.io" && /^\/f\/[a-zA-Z0-9]+\/?$/.test(url.pathname);
+    return ok ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
 
-  return value.replace(/[&<>"']/g, (character) => entities[character] ?? character);
+async function sendToFormspree(fields: {
+  name: string;
+  phone: string;
+  email: string;
+  service: string;
+  message: string;
+}): Promise<boolean> {
+  const endpoint = formspreeEndpoint();
+  if (!endpoint) {
+    console.error("[enquiry] FORMSPREE_ENDPOINT is not set — enquiry not sent");
+    return false;
+  }
+
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      "שם": fields.name,
+      "טלפון": fields.phone,
+      email: fields.email,
+      "תחום": fields.service || "לא צוין",
+      "הודעה": fields.message || "לא צורפה הודעה",
+      _replyto: fields.email,
+      _subject: "פנייה חדשה דרך אתר קוואנטום",
+    }),
+  });
+  return response.ok;
 }
 
 export async function sendQuantumEnquiry(
@@ -128,23 +161,8 @@ export async function sendQuantumEnquiry(
     };
   }
 
-  const html = [
-    "<h2>פנייה חדשה מאתר קוואנטום</h2>",
-    `<p><strong>שם:</strong> ${escapeHtml(name)}</p>`,
-    `<p><strong>טלפון:</strong> ${escapeHtml(phone)}</p>`,
-    `<p><strong>דוא״ל:</strong> ${escapeHtml(email)}</p>`,
-    `<p><strong>תחום:</strong> ${escapeHtml(service || "לא צוין")}</p>`,
-    `<p><strong>הודעה:</strong><br>${escapeHtml(message).replace(/\n/g, "<br>") || "לא צורפה הודעה"}</p>`,
-  ].join("");
-
   try {
-    const sent = await sendEmail({
-      to: "office@quantum-ins.co.il",
-      replyTo: email,
-      subject: "פנייה חדשה דרך אתר קוואנטום",
-      html,
-      fromName: "Quantum Insurance Agency",
-    });
+    const sent = await sendToFormspree({ name, phone, email, service, message });
 
     if (!sent) {
       return {

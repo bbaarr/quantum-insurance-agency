@@ -13,5 +13,6 @@ Cloudflare dashboard → Workers & Pages → the `quantum-insurance-agency` Work
 The adapter is installed during the build (not listed in package.json) so the
 lockfile, and the Netlify build, stay unchanged.
 
-Environment variables for the contact form's email (same values as on Netlify):
-`IMAGINE_SERVICES_URL`, `IMAGINE_APP_TOKEN`, `NEXT_PUBLIC_APP_NAME`.
+Contact form: enquiries go to Formspree. Set `FORMSPREE_ENDPOINT`
+(`https://formspree.io/f/<form id>`) in wrangler.jsonc `vars` or in the
+Worker's Settings → Variables. `SITE_URL` is set in wrangler.jsonc.
