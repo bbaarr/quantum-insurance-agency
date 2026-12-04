@@ -54,7 +54,7 @@ export default function ServiceDetailPage({ service }: ServiceDetailPageProps) {
       extraSections={isBusiness ? [{ id: "more-business", label: businessMore.title }] : []}
       faq={service.faq}
       intro={service.intro}
-      kicker={service.navTitle}
+      kicker={service.tagline ?? service.navTitle}
       lists={service.lists}
       related={{ title: "תחומים נוספים", links: related }}
       title={service.title}
