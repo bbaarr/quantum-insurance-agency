@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import "./contents-group.css";
 import {
@@ -15,7 +15,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { orderedServicePages, siteRoutes } from "@/lib/site-content";
+import { officePhone, officePhoneHref, orderedServicePages, siteRoutes, whatsappHref } from "@/lib/site-content";
 import { subpagesFor } from "@/lib/subpages";
 
 /**
@@ -43,9 +43,10 @@ const serviceRoutes: MenuRoute[] = orderedServicePages.map((service) => {
   };
 });
 const navigationRoutes: MenuRoute[] = [
+  { href: "/", label: "עמוד הבית" },
   { href: "/about", label: "אודות" },
   ...serviceRoutes,
-  ...siteRoutes.filter((route) => route.href !== "/about" && !route.href.startsWith("/services/")),
+  ...siteRoutes.filter((route) => route.href !== "/" && route.href !== "/about" && !route.href.startsWith("/services/")),
 ];
 
 interface FloatingContentsProps {
@@ -141,6 +142,15 @@ export default function FloatingContents({ sections }: FloatingContentsProps) {
 
         <div className="contents-panel-footer">
           <Link className="button button-light" href="/contact">לתיאום פגישה</Link>
+          <div className="contents-quick-contact">
+            <a className="button contents-quick-button" href={`tel:${officePhoneHref}`}>
+              <Phone aria-hidden="true" size={17} strokeWidth={1.8} />
+              <bdi dir="ltr">{officePhone}</bdi>
+            </a>
+            <a className="button contents-quick-button" href={whatsappHref} rel="noopener noreferrer" target="_blank">
+              WhatsApp
+            </a>
+          </div>
         </div>
       </SheetContent>
     </Sheet>

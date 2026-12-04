@@ -7,6 +7,7 @@ import {
   officePhone,
   officePhoneHref,
   orderedServicePages,
+  whatsappHref,
 } from "@/lib/site-content";
 
 export default function SiteFooter() {
@@ -30,6 +31,7 @@ export default function SiteFooter() {
           <p className="footer-label">דברו איתנו</p>
           <a href={`tel:${officePhoneHref}`}><bdi dir="ltr">{officePhone}</bdi></a>
           <a href={`mailto:${contactEmail}`}><bdi dir="ltr">{contactEmail}</bdi></a>
+          <a href={whatsappHref} rel="noopener noreferrer" target="_blank">WhatsApp</a>
         </div>
 
         <div className="footer-column">
