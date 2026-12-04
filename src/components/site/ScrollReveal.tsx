@@ -30,6 +30,7 @@ const STAGGER_GROUPS = [
   ".about-expertise-list",
   ".solutions-strip",
   ".information-copy",
+  ".legal-sections",
 ];
 
 /** Single elements that rise into place as their section arrives. */
@@ -51,6 +52,8 @@ const SINGLE_REVEALS = [
   ".about-closing .button",
   ".svc-related-title",
   ".information-preface",
+  ".legal-intro",
+  ".legal-help-inner > *",
 ];
 
 const HERO_SEQUENCE = [
@@ -71,6 +74,7 @@ const HERO_SEQUENCE = [
   ".svc-hero-lead",
   ".svc-hero-actions",
   ".svc-glance",
+  ".legal-meta",
 ];
 
 const EASE = "expo.out";
