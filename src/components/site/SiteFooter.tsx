@@ -47,9 +47,6 @@ export default function SiteFooter() {
 
       <div className="content-shell footer-base">
         <p>{companyName}</p>
-        <p>
-          תכנון פיננסי והשקעות אינם מבטיחים תשואה או הכנסה עתידית. הכיסוי הביטוחי נקבע לפי תנאי הפוליסה שהונפקה, והוא כפוף לחיתום ולהוראות הדין.
-        </p>
       </div>
     </footer>
   );
