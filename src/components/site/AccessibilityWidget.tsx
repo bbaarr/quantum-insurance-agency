@@ -80,7 +80,7 @@ export default function AccessibilityWidget() {
           ))}
         </div>
         <p className="accessibility-keyboard-help">
-          לניווט במקלדת: Tab למעבר קדימה, Shift+Tab אחורה, Enter או רווח להפעלה, ו־Esc לסגירת תפריטים.
+          לניווט במקלדת: Tab למעבר קדימה, Shift+Tab אחורה, Enter או רווח להפעלה ו־Esc לסגירת תפריטים.
         </p>
         <div className="accessibility-panel-actions">
           <button className="accessibility-reset" onClick={reset} type="button">
