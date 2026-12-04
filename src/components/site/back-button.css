@@ -1,0 +1,78 @@
+/* Floating "back to the previous page" button — sits above the WhatsApp button. */
+.quantum-site .floating-back {
+  position: fixed;
+  z-index: 39;
+  inset-inline-end: 1.15rem;
+  bottom: calc(max(1.1rem, env(safe-area-inset-bottom)) + 3.25rem + 0.75rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  padding: 0 1rem 0 1.1rem;
+  border: 1px solid var(--brand-line-on-ink);
+  border-radius: 999px;
+  background: var(--brand-ink);
+  color: var(--brand-paper);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 28px color-mix(in oklch, var(--brand-ink) 22%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.6rem) scale(0.96);
+  transition:
+    opacity 0.28s var(--ease-out),
+    transform 0.32s var(--ease-out-expo),
+    background-color 0.18s var(--ease-out);
+}
+
+.quantum-site .floating-back.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  animation: quantum-back-float 3.6s var(--ease-in-out) 0.6s infinite;
+}
+
+.quantum-site .floating-back:hover {
+  background: var(--brand-ink-raised);
+}
+
+.quantum-site .floating-back:hover svg {
+  transform: translateX(0.15rem);
+}
+
+.quantum-site .floating-back svg {
+  transition: transform 0.2s var(--ease-out);
+}
+
+@keyframes quantum-back-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .quantum-site .floating-back {
+    inset-inline-end: 0.7rem;
+    bottom: calc(max(0.7rem, env(safe-area-inset-bottom)) + 2.8rem + 0.6rem);
+    width: 2.8rem;
+    min-height: 2.8rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .quantum-site .floating-back span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quantum-site .floating-back.is-visible {
+    animation: none;
+  }
+}

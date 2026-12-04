@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { QuantumMarkDefs } from "@/components/brand/QuantumMark";
 import AccessibilityWidget from "@/components/site/AccessibilityWidget";
+import BackButton from "@/components/site/BackButton";
 import FloatingContents from "@/components/site/FloatingContents";
 import ScrollReveal from "@/components/site/ScrollReveal";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -33,6 +34,7 @@ export default function SiteFrame({ children, sections }: SiteFrameProps) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" aria-hidden="true" decoding="async" height={26} src="/brand/whatsapp.svg" width={26} />
       </a>
+      <BackButton />
       <AccessibilityWidget />
       <SiteFooter />
     </div>
