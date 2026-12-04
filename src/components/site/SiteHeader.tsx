@@ -1,6 +1,13 @@
 import Link from "next/link";
 import QuantumLogo from "@/components/brand/QuantumLogo";
+import HeaderNav from "@/components/site/HeaderNav";
 import { orderedServicePages } from "@/lib/site-content";
+
+const links = [
+  { href: "/about", label: "אודות" },
+  ...orderedServicePages.map((service) => ({ href: `/services/${service.slug}`, label: service.navTitle })),
+  { href: "/consultation", label: "מתייעצים עם QUANTUM" },
+];
 
 export default function SiteHeader() {
   return (
@@ -10,13 +17,7 @@ export default function SiteHeader() {
           <QuantumLogo layout="inline" tone="dark" />
         </Link>
 
-        <nav aria-label="ניווט ראשי" className="primary-navigation">
-          <Link href="/about">אודות</Link>
-          {orderedServicePages.map((service) => (
-            <Link href={`/services/${service.slug}`} key={service.slug}>{service.navTitle}</Link>
-          ))}
-          <Link href="/consultation">מתייעצים עם QUANTUM</Link>
-        </nav>
+        <HeaderNav links={links} />
 
         <Link className="button button-ink header-cta" href="/contact">
           להשארת פרטים
@@ -26,6 +27,3 @@ export default function SiteHeader() {
     </header>
   );
 }
-
-
-
