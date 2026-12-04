@@ -33,12 +33,6 @@
   }
 }
 
-@media (max-width: 1200px) {
-  .primary-navigation {
-    display: none;
-  }
-}
-
 /* ── Side menu: quick contact under the main button ──────────────── */
 .contents-quick-contact {
   display: grid;
