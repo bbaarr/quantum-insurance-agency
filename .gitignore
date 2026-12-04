@@ -27,3 +27,7 @@ graphify-out/
 .graphifyignore
 .env
 .env*.local
+
+# Cloudflare / OpenNext
+.open-next
+.wrangler

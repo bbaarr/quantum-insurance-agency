@@ -5,6 +5,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Don't advertise the framework/version in every response.
   poweredByHeader: false,
+  // On Cloudflare (Workers Builds sets WORKERS_CI) images are served as-is;
+  // the photos are already compressed to display size.
+  images: { unoptimized: process.env.WORKERS_CI === "1" },
   // Google fetches /google<token>.html to verify this app's Search Console
   // property. The path is whatever Google issued, so it is read from the
   // environment rather than hardcoded, and no rewrite exists until one is.
