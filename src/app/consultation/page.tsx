@@ -95,7 +95,7 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
           <div className="consult-form-side" id="consultation-form">
             <div className="consult-form-card">
               <p className="consult-form-kicker">מה כדאי לציין?</p>
-              <h2>כמה מילים שיעזרו לנו להבין.</h2>
+              <h2>כמה מילים שיעזרו לנו להבין</h2>
               <p className="consult-form-note">
                 אפשר לבחור את תחום הפנייה ולכתוב את השאלה בקצרה. אין לצרף מסמכים או מידע רפואי, פיננסי או מזהה רגיש.
               </p>

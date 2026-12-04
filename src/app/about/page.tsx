@@ -8,12 +8,12 @@ import SiteFrame from "@/components/site/SiteFrame";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: "אודות קוואנטום | בית של פתרונות. שותפות של דרך.",
+  title: "אודות קוואנטום | בית של פתרונות. שותפות של דרך",
   description:
     "קוואנטום היא בית מקצועי לביטוח, פנסיה ופיננסים, המעניק מעטפת פתרונות מקיפה לעסקים, ארגונים ולקוחות פרטיים.",
   openGraph: {
     title: "אודות קוואנטום",
-    description: "הרבה מעבר לסוכנות ביטוח. בית של פתרונות. שותפות של דרך.",
+    description: "הרבה מעבר לסוכנות ביטוח. בית של פתרונות. שותפות של דרך",
     type: "website",
     siteName: "קוואנטום",
   },
@@ -53,9 +53,9 @@ export default function AboutPage() {
               <span>הרבה מעבר לסוכנות ביטוח</span>
             </p>
             <h1>
-              בית של פתרונות.
+              בית של פתרונות
               <br />
-              <span className="about-gradient-text">שותפות של דרך.</span>
+              <span className="about-gradient-text">שותפות של דרך</span>
             </h1>
           </div>
           <div className="about-hero-side">
@@ -85,7 +85,7 @@ export default function AboutPage() {
               <bdi dir="ltr">15+</bdi>
               <span>שנות ניסיון</span>
             </p>
-            <h2>ניסיון שמוביל. חשיבה שרואה קדימה.</h2>
+            <h2>ניסיון שמוביל. חשיבה שרואה קדימה</h2>
             <p>
               את הפעילות המקצועית של QUANTUM מוביל שי ישראל, בעל ניסיון של למעלה מ-15 שנה בעולמות הביטוח, הפיננסים והפיתוח העסקי. ניסיונו המצטבר, היכרותו המעמיקה עם שוק הביטוח וההבנה הרחבה של צורכי לקוחות פרטיים ועסקיים מהווים בסיס לתפיסת השירות והמקצועיות של החברה.
             </p>
@@ -95,7 +95,7 @@ export default function AboutPage() {
             <span className="about-card-index" aria-hidden="true">02</span>
             <h2>מסתכלים על התמונה המלאה</h2>
             <p>
-              הגישה שלנו מתחילה בהיכרות מעמיקה עם הלקוח ועם הצרכים הייחודיים שלו. עוד לפני הפגישה, אנו נערכים לבחינת המצב הקיים, מנתחים את התיק הביטוחי והפנסיוני, בוחנים את הכיסויים, העלויות והחשיפות, ומצליבים את הנתונים עם המצב האישי, המשפחתי או העסקי.
+              הגישה שלנו מתחילה בהיכרות מעמיקה עם הלקוח ועם הצרכים הייחודיים שלו. עוד לפני הפגישה, אנו נערכים לבחינת המצב הקיים, מנתחים את התיק הביטוחי והפנסיוני, בוחנים את הכיסויים, העלויות והחשיפות ומצליבים את הנתונים עם המצב האישי, המשפחתי או העסקי.
             </p>
             <p>
               מתוך הבנה זו אנו מגבשים פתרונות מדויקים, תוך בחינת חלופות, התאמת הכיסויים וניצול נכון של האפשרויות הקיימות בשוק.
@@ -104,7 +104,7 @@ export default function AboutPage() {
 
           <article className="about-card about-card-expertise">
             <span className="about-card-index" aria-hidden="true">03</span>
-            <h2>מומחיות רחבה. מעטפת אחת.</h2>
+            <h2>מומחיות רחבה. מעטפת אחת</h2>
             <p>פעילות QUANTUM משתרעת על פני מגוון רחב של תחומים:</p>
             <ul className="about-expertise-list">
               {expertise.map((item) => (
@@ -131,9 +131,9 @@ export default function AboutPage() {
         <div className="content-shell about-closing-inner">
           <QuantumMark className="about-closing-mark" tone="light" />
           <p className="about-closing-line">
-            העוצמה של קבוצה גדולה.
+            העוצמה של קבוצה גדולה
             <br />
-            <span className="about-gradient-text">תשומת הלב לפרטים הקטנים.</span>
+            <span className="about-gradient-text">תשומת הלב לפרטים הקטנים</span>
           </p>
           <Link className="button button-light" href="/contact">
             להשארת פרטים

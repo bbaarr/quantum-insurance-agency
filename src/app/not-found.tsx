@@ -14,7 +14,7 @@ export default function NotFound() {
       <section className="page-hero">
         <BrandMotif className="page-hero-motif" surface="paper" />
         <div className="content-shell page-hero-inner">
-          <h1>העמוד לא נמצא.</h1>
+          <h1>העמוד לא נמצא</h1>
           <p className="lead">
             ייתכן שהקישור שגוי או שהעמוד הועבר. אפשר לחזור לעמוד הבית או לפנות אלינו ישירות.
           </p>

@@ -230,7 +230,7 @@ export default function ServiceTemplate({
                 <span aria-hidden="true" className="svc-eyebrow-dot" />
                 שאלות נפוצות
               </p>
-              <h2>מה שואלים אותנו.</h2>
+              <h2>מה שואלים אותנו</h2>
             </header>
             <div className="svc-faq-list">
               {faq.map((item) => (
