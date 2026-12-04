@@ -28,7 +28,7 @@ const approachSteps = [
   },
   {
     label: "מנתחים את התמונה",
-    text: "בוחנים את המצב הקיים, הכיסויים, החשיפות והפערים, ומזהים הזדמנויות לשיפור.",
+    text: "בוחנים את המצב הקיים, הכיסויים, החשיפות והפערים ומזהים הזדמנויות לשיפור.",
   },
   {
     label: "בונים את הפתרון",
@@ -57,20 +57,15 @@ export default function Home() {
         <div className="content-shell home-hero-inner">
           <p className="kicker">לא עוד סוכנות ביטוח. בית של פתרונות.</p>
           <h1>
-            כל הסיכונים.
+            כל הסיכונים
             <br />
-            כל הפתרונות.
+            כל הפתרונות
             <br />
-            כתובת אחת.
+            כתובת אחת
           </h1>
           <p className="lead">
             מעטפת ביטוחית ופיננסית מקיפה לעסקים, לארגונים וללקוחות פרטיים. שילוב של מומחיות, ניסיון וגישה למגוון רחב של פתרונות בכל ענפי הביטוח, המאפשרים לנו להתאים לכל לקוח את המענה הנכון עבורו.
           </p>
-          <div className="hero-actions">
-            <Link className="button button-ink" href="/contact">
-              לצור קשר
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -78,7 +73,7 @@ export default function Home() {
         <div className="content-shell">
           <div className="intro-band-head">
             <h2 className="intro-band-title" id="solutions-heading">
-              פתרונות ביטוח ופיננסים בכל תחומי החיים.
+              פתרונות ביטוח ופיננסים בכל תחומי החיים
             </h2>
           </div>
           <SolutionsStrip />
@@ -90,12 +85,12 @@ export default function Home() {
           <header className="section-header">
             <p className="kicker">הגישה שלנו</p>
             <h2>
-              מתחילים בהבנת הצרכים.
+              מתחילים בהבנת הצרכים
               <br />
-              מסיימים בפתרון הנכון.
+              מסיימים בפתרון הנכון
             </h2>
             <p>
-              בין אם מדובר בעסק, בארגון או במשפחה – אנחנו משלבים היכרות מעמיקה עם הצרכים, ניתוח מקצועי של הסיכונים ובניית מעטפת ביטוחית ופיננסית מדויקת, וליווי לאורך הדרך.
+              בין אם מדובר בעסק, בארגון או במשפחה – אנחנו משלבים היכרות מעמיקה עם הצרכים, ניתוח מקצועי של הסיכונים, בניית מעטפת ביטוחית ופיננסית מדויקת וליווי לאורך הדרך.
             </p>
           </header>
           <ol className="approach-steps">
@@ -114,7 +109,7 @@ export default function Home() {
         <div className="content-shell">
           <header className="section-header">
             <p className="kicker">תחומי השירות</p>
-            <h2>שישה תחומים, תמונה אחת.</h2>
+            <h2>שישה תחומים, תמונה אחת</h2>
           </header>
 
           <ol className="service-index">
@@ -137,8 +132,8 @@ export default function Home() {
         <div className="content-shell cta-band-inner">
           <QuantumLogo className="cta-logo" layout="stacked" tone="light" />
           <div>
-            <h2>נשמח להכיר.</h2>
-            <p>פגישת היכרות, ונבין יחד מה נכון לבדוק אצלכם.</p>
+            <h2>נשמח להכיר</h2>
+            <p>ניפגש, נכיר, נלמד את הצרכים שלך ונתאים לך את התכנית המתאימה לך ביותר</p>
           </div>
           <Link className="button button-light" href="/contact">
             להשארת פרטים
