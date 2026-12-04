@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "יצירת קשר | קוואנטום",
   description:
-    "תיאום פגישה עם קוואנטום סוכנות לביטוח: טלפון 077-8888777, office@quantum-ins.co.il, או טופס פנייה. שדרות ירושלים 3, קרית מוצקין.",
+    "תיאום פגישה עם קוואנטום סוכנות לביטוח: טלפון 077-8888777, office@quantum-ins.co.il, או טופס פנייה. המלאכה 14 נתניה (בית תקשוב).",
   openGraph: {
     title: "יצירת קשר עם קוואנטום",
     description: "פרטי הקשר של קוואנטום וטופס פנייה מקוון.",
@@ -45,7 +45,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <span aria-hidden="true">/</span>
               <span>יצירת קשר</span>
             </nav>
-            <h1>נשמח להכיר.</h1>
+            <h1>נשמח להכיר</h1>
             <p className="lead">
               {fromService
                 ? `השאירו פרטים ונחזור אליכם לתיאום פגישה בנושא ${fromService.navTitle}, או פנו אלינו ישירות.`
@@ -69,15 +69,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <dd>{officeAddress}</dd>
               </div>
             </dl>
-            <aside aria-labelledby="contact-source-note-title" className="information-preface contact-source-note">
-              <h2 id="contact-source-note-title">הערת מקור: פרטי קשר במסמכים שסופקו</h2>
-              <p>
-                במסמך פרטי הקשר ובאמנת השירות מופיעה כתובת המשרד שדרות ירושלים 3, קריית מוצקין; במדיניות הפרטיות ובהצהרת הנגישות מופיעה שדרות ירושלים 1, קריית מוצקין. שתי הגרסאות נשמרות בעמודים שבהם הופיעו.
-              </p>
-              <p>
-                במדיניות הפרטיות מופיעה כתובת הדוא״ל office@quantun-ins.co.il, בעוד שבמסמך פרטי הקשר מופיעה office@quantum-ins.co.il. כתובת הדוא״ל הכללית באתר נשארת office@quantum-ins.co.il. בהצהרת הנגישות מופיע מספר 53-853-6090; באתר הוא מוצג כ־053-853-6090.
-              </p>
-            </aside>
             <p className="contact-company">{companyName}</p>
           </div>
 
