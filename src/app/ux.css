@@ -179,3 +179,236 @@
     font-size: clamp(1.9rem, 8.5vw, 2.4rem);
   }
 }
+
+/* ── Home: solution icons are links ──────────────────────────────── */
+.quantum-site .solution-link {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.85rem;
+  text-align: center;
+  border-radius: 0.75rem;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.quantum-site .solution-link .solution-icon {
+  transition: color 0.22s var(--ease-out);
+}
+
+.quantum-site .solution-link:hover {
+  transform: translateY(-3px);
+}
+
+.quantum-site .solution-link:hover .solution-icon {
+  color: var(--brand-indigo);
+}
+
+/* ── Home page — phones ──────────────────────────────────────────── */
+@media (max-width: 680px) {
+  /* Hero: the photo fills the first screen, text sits on a dark fade. */
+  .quantum-site .home-hero {
+    align-items: end;
+    min-height: calc(100svh - 4.25rem - 4.1rem);
+    padding-block: 0;
+    background: var(--brand-ink);
+    color: var(--brand-paper);
+  }
+
+  .quantum-site .home-hero-image img {
+    object-position: 30% 85%;
+  }
+
+  .quantum-site .home-hero-image::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--brand-ink) 5%, transparent) 0%,
+      color-mix(in oklch, var(--brand-ink) 30%, transparent) 28%,
+      color-mix(in oklch, var(--brand-ink) 85%, transparent) 52%,
+      var(--brand-ink) 72%
+    );
+  }
+
+  .quantum-site .hero-motif {
+    display: none;
+  }
+
+  .quantum-site .home-hero-inner {
+    align-self: end;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .quantum-site .home-hero .kicker {
+    margin-bottom: 0.9rem;
+    color: var(--brand-silver);
+    font-size: 0.9rem;
+  }
+
+  .quantum-site .home-hero h1 {
+    margin-bottom: 1rem;
+    color: var(--brand-paper);
+    font-size: clamp(2.4rem, 11.5vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .quantum-site .home-hero .lead {
+    color: var(--brand-grey-on-ink);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* Solutions: tappable tiles, two per row. */
+  .quantum-site .intro-band {
+    padding-block: 2.5rem 2.75rem;
+  }
+
+  .quantum-site .intro-band-head::before,
+  .quantum-site .intro-band-head::after {
+    display: none;
+  }
+
+  .quantum-site .intro-band-head {
+    justify-content: flex-start;
+  }
+
+  .quantum-site .intro-band-title {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    text-align: start;
+  }
+
+  .quantum-site .solutions-strip {
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .quantum-site .solutions-strip > li {
+    display: block;
+    padding: 0;
+  }
+
+  .quantum-site .solution-link {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 4.4rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--brand-line);
+    background: var(--brand-paper);
+    text-align: start;
+    box-shadow: 0 6px 18px color-mix(in oklch, var(--brand-ink) 5%, transparent);
+  }
+
+  .quantum-site .solution-link:active {
+    background: var(--brand-mist);
+  }
+
+  .quantum-site .solution-icon svg {
+    width: 2.2rem;
+  }
+
+  .quantum-site .solution-label {
+    max-width: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* Approach: four compact cards. */
+  .quantum-site #approach .section-header > p:not(.kicker) {
+    font-size: 1rem;
+  }
+
+  .quantum-site .approach-steps {
+    gap: 0.65rem;
+    border-top: 0;
+  }
+
+  .quantum-site .approach-steps li,
+  .quantum-site .approach-steps li + li {
+    padding: 1.1rem 1.1rem 1.15rem;
+    border: 1px solid var(--brand-line-on-ink);
+    border-radius: 0.85rem;
+    background: var(--brand-ink-raised);
+  }
+
+  .quantum-site .approach-number {
+    font-size: 1.5rem;
+  }
+
+  .quantum-site .approach-steps p {
+    font-size: 0.95rem;
+  }
+
+  /* Services: one card per area. */
+  .quantum-site #services {
+    background: linear-gradient(180deg, color-mix(in oklch, var(--brand-mist) 60%, var(--brand-paper)), var(--brand-paper));
+  }
+
+  .quantum-site .service-index {
+    display: grid;
+    gap: 0.65rem;
+    border-top: 0;
+  }
+
+  .quantum-site .service-row,
+  .quantum-site .service-index-compact .service-row {
+    grid-template-columns: 2rem minmax(0, 1fr) 1.25rem;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+    margin: 0;
+    padding: 1rem 1rem 1.05rem;
+    border: 1px solid var(--brand-line);
+    border-radius: 0.85rem;
+    background: var(--brand-paper);
+    box-shadow: 0 6px 18px color-mix(in oklch, var(--brand-ink) 5%, transparent);
+  }
+
+  .quantum-site .service-row:hover {
+    background: var(--brand-paper);
+  }
+
+  .quantum-site .service-row:active {
+    background: var(--brand-mist);
+  }
+
+  .quantum-site .service-row-number {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    align-self: start;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--brand-mist);
+    color: var(--brand-blue-text);
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+
+  .quantum-site .service-row-title {
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .quantum-site .service-row-summary {
+    grid-area: 2 / 2;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .quantum-site .service-row-arrow {
+    grid-area: 1 / 3 / span 2;
+    color: var(--brand-indigo);
+  }
+
+  /* Closing band. */
+  .quantum-site .cta-band h2 {
+    font-size: 1.9rem;
+  }
+
+  .quantum-site .cta-band p {
+    font-size: 1rem;
+  }
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
@@ -7,12 +8,14 @@ import type { ReactNode } from "react";
  */
 interface Solution {
   label: string;
+  href: string;
   icon: ReactNode;
 }
 
 const solutions: Solution[] = [
   {
     label: "תכנון פיננסי",
+    href: "/services/financial-planning",
     icon: (
       <>
         <path d="M8 39.5h32" />
@@ -27,6 +30,7 @@ const solutions: Solution[] = [
   },
   {
     label: "פנסיה",
+    href: "/services/pension-planning",
     icon: (
       <>
         <ellipse cx="22" cy="27" rx="12.5" ry="8.5" />
@@ -42,6 +46,7 @@ const solutions: Solution[] = [
   },
   {
     label: "ביטוחי בריאות",
+    href: "/services/personal-insurance/health",
     icon: (
       <>
         <g transform="translate(2 3) scale(1.8)">
@@ -53,6 +58,7 @@ const solutions: Solution[] = [
   },
   {
     label: "ביטוחי פרט",
+    href: "/services/personal-insurance",
     icon: (
       <>
         <circle cx="14" cy="16.5" r="4.2" />
@@ -66,6 +72,7 @@ const solutions: Solution[] = [
   },
   {
     label: "ביטוחי עסקים",
+    href: "/services/business-insurance",
     icon: (
       <>
         <rect x="7" y="16" width="34" height="22" rx="3" />
@@ -77,6 +84,7 @@ const solutions: Solution[] = [
   },
   {
     label: "ביטוח אלמנטרי",
+    href: "/services/general-insurance",
     icon: (
       <>
         <path d="M24 6l14 5v11.5c0 9.2-6 15.4-14 18.5-8-3.1-14-9.3-14-18.5V11l14-5Z" />
@@ -91,6 +99,7 @@ export default function SolutionsStrip() {
     <ul className="solutions-strip" aria-label="תחומי הפתרונות">
       {solutions.map((solution) => (
         <li key={solution.label}>
+          <Link className="solution-link" href={solution.href}>
           <span className="solution-icon" aria-hidden="true">
             <svg
               fill="none"
@@ -105,6 +114,7 @@ export default function SolutionsStrip() {
             </svg>
           </span>
           <span className="solution-label">{solution.label}</span>
+          </Link>
         </li>
       ))}
     </ul>
