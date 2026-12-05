@@ -12,6 +12,8 @@
   },
   "observability": { "enabled": true },
   "vars": {
-    "SITE_URL": "https://quantum-ins.co.il"
+    "SITE_URL": "https://quantum-ins.co.il",
+    // Contact form delivery (public form address, not a secret).
+    "FORMSPREE_ENDPOINT": "https://formspree.io/f/mdegaebl"
   }
 }
