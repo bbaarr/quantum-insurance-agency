@@ -13,6 +13,5 @@ Cloudflare dashboard → Workers & Pages → the `quantum-insurance-agency` Work
 The adapter is installed during the build (not listed in package.json) so the
 lockfile, and the Netlify build, stay unchanged.
 
-Contact form: enquiries go to Formspree. Set `FORMSPREE_ENDPOINT`
-(`https://formspree.io/f/<form id>`) in wrangler.jsonc `vars` or in the
-Worker's Settings → Variables. `SITE_URL` is set in wrangler.jsonc.
+Contact form: the browser sends enquiries straight to Formspree; the form
+address is in `src/lib/enquiry.ts`. `SITE_URL` is set in wrangler.jsonc.

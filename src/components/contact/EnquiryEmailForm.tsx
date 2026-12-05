@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { sendQuantumEnquiry, type EnquiryField } from "@/app/actions";
+import { sendEnquiry, type EnquiryField } from "@/lib/enquiry";
 import { contactEmail, officePhone, officePhoneHref, servicePages } from "@/lib/site-content";
 
 interface FormState {
@@ -21,7 +21,7 @@ interface FormState {
 const initialState: FormState = { status: "idle", message: "", round: 0 };
 
 async function submitEnquiry(previous: FormState, formData: FormData): Promise<FormState> {
-  const result = await sendQuantumEnquiry(previous, formData);
+  const result = await sendEnquiry(formData);
   return { ...result, round: previous.round + (result.status === "success" ? 1 : 0) };
 }
 
@@ -99,7 +99,7 @@ export default function EnquiryEmailForm({ defaultService }: EnquiryEmailFormPro
     >
       <div aria-hidden="true" className="enquiry-honeypot">
         <Label htmlFor="enquiry-website">השאירו שדה זה ריק</Label>
-        <Input autoComplete="off" id="enquiry-website" name="website" tabIndex={-1} />
+        <Input autoComplete="off" id="enquiry-website" name="_gotcha" tabIndex={-1} />
       </div>
 
       <div className="enquiry-grid">
@@ -139,7 +139,7 @@ export default function EnquiryEmailForm({ defaultService }: EnquiryEmailFormPro
       </div>
 
       <p className="enquiry-privacy-note">
-        הפרטים נשלחים למשרד בדוא״ל דרך Imagine. האתר אינו שומר רשימת פניות; אין לכלול מידע פיננסי או רפואי רגיש.
+        הפרטים נשלחים למשרד בדוא״ל דרך Formspree. האתר אינו שומר רשימת פניות; אין לכלול מידע פיננסי או רפואי רגיש.
       </p>
 
       {state.status === "error" ? (
