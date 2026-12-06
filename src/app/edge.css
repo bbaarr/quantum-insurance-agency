@@ -1,0 +1,252 @@
+/* Dec 2026 refresh: a darker, edgier look and more motion. Loaded last. */
+
+/* ── Side menu: scrolls when taller than the screen; links slide in ── */
+.contents-panel[data-slot="sheet-content"] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-line-on-ink) transparent;
+}
+
+.contents-panel .contents-navigation > *,
+.contents-panel .contents-panel-footer {
+  animation: quantum-menu-in 0.5s var(--ease-out-expo) both;
+}
+
+.contents-panel .contents-navigation > :nth-child(2) { animation-delay: 40ms; }
+.contents-panel .contents-navigation > :nth-child(3) { animation-delay: 80ms; }
+.contents-panel .contents-navigation > :nth-child(4) { animation-delay: 120ms; }
+.contents-panel .contents-navigation > :nth-child(5) { animation-delay: 160ms; }
+.contents-panel .contents-navigation > :nth-child(6) { animation-delay: 200ms; }
+.contents-panel .contents-navigation > :nth-child(7) { animation-delay: 240ms; }
+.contents-panel .contents-navigation > :nth-child(8) { animation-delay: 280ms; }
+.contents-panel .contents-navigation > :nth-child(n + 9),
+.contents-panel .contents-panel-footer { animation-delay: 320ms; }
+
+@keyframes quantum-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+}
+
+/* ── Home hero: last line in the brand gradient ── */
+.quantum-site .hero-accent {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ── Home hero on larger screens: dark and immersive, photo on the side ── */
+@media (min-width: 681px) {
+  .quantum-site .home-hero {
+    min-height: min(54rem, 100svh - 4.75rem);
+    background: var(--brand-ink);
+    color: var(--brand-paper);
+  }
+
+  .quantum-site .home-hero-image {
+    opacity: 1;
+  }
+
+  .quantum-site .home-hero-image img {
+    object-position: 20% 55%;
+  }
+
+  .quantum-site .home-hero-image::after {
+    background:
+      linear-gradient(
+        270deg,
+        var(--brand-ink) 0%,
+        var(--brand-ink) 34%,
+        color-mix(in oklch, var(--brand-ink) 72%, transparent) 52%,
+        color-mix(in oklch, var(--brand-ink) 18%, transparent) 78%,
+        transparent 100%
+      ),
+      linear-gradient(0deg, var(--brand-ink), transparent 32%),
+      radial-gradient(40rem 26rem at 85% 20%, color-mix(in oklch, var(--brand-indigo) 22%, transparent), transparent 70%);
+  }
+
+  .quantum-site .home-hero .hero-motif {
+    opacity: 0.12;
+  }
+
+  .quantum-site .home-hero .kicker {
+    color: var(--brand-silver);
+  }
+
+  .quantum-site .home-hero h1 {
+    color: var(--brand-paper);
+    font-size: clamp(3.4rem, 7vw, 6.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .quantum-site .home-hero .lead {
+    color: var(--brand-grey-on-ink);
+  }
+}
+
+/* ── Marquee band under the hero ── */
+.quantum-site .marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.15rem;
+  border-block: 1px solid var(--brand-line-on-ink);
+  background: var(--brand-ink);
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 8%, var(--brand-ink) 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 8%, var(--brand-ink) 92%, transparent);
+}
+
+.quantum-site .marquee-track {
+  display: flex;
+  width: max-content;
+  animation: quantum-marquee 48s linear infinite;
+}
+
+.quantum-site .marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.quantum-site .marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-inline-end: 1.6rem;
+  color: var(--brand-paper);
+  font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.quantum-site .marquee-item:nth-child(even) {
+  color: var(--brand-grey-on-ink);
+  opacity: 0.55;
+}
+
+.quantum-site .marquee-mark {
+  width: 0.55rem;
+  height: 1.1rem;
+  background: var(--brand-gradient);
+  clip-path: polygon(0 0, 38% 0, 100% 100%, 62% 100%);
+}
+
+@keyframes quantum-marquee {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ── Service rows (home): a gradient sweep on hover ── */
+@media (hover: hover) and (min-width: 681px) {
+  .quantum-site .service-row {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .quantum-site .service-row::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(270deg, color-mix(in oklch, var(--brand-mist) 90%, transparent), transparent 85%);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+
+  .quantum-site .service-row:hover {
+    background: transparent;
+  }
+
+  .quantum-site .service-row:hover::before {
+    transform: scaleX(1);
+  }
+
+  .quantum-site .service-row-number {
+    transition: color 0.25s var(--ease-out), transform 0.35s var(--ease-out-expo);
+  }
+
+  .quantum-site .service-row:hover .service-row-number {
+    color: var(--brand-indigo);
+    transform: translateX(-0.35rem);
+  }
+
+  /* Approach steps (dark band): each column lights up under the pointer. */
+  .quantum-site .approach-steps li {
+    position: relative;
+    transition: background-color 0.3s var(--ease-out);
+  }
+
+  .quantum-site .approach-steps li::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--brand-gradient);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+
+  .quantum-site .approach-steps li:hover {
+    background: linear-gradient(180deg, color-mix(in oklch, var(--brand-ink-raised) 100%, transparent), transparent);
+  }
+
+  .quantum-site .approach-steps li:hover::before {
+    transform: scaleX(1);
+  }
+
+  .quantum-site .approach-number {
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+
+  .quantum-site .approach-steps li:hover .approach-number {
+    transform: translateY(-0.3rem);
+  }
+}
+
+.quantum-site .approach-number {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ── Service pages: five steps no longer leave one card alone on a row ── */
+.quantum-site .svc-steps:has(> :nth-child(5):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+}
+
+/* ── Footer: a large outlined wordmark ── */
+.quantum-site .footer-wordmark {
+  margin-block: 0.5rem 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--brand-line-on-ink), color-mix(in oklch, var(--brand-line-on-ink) 10%, transparent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: clamp(3.6rem, 16vw, 14rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: 0.06em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .quantum-site .footer-wordmark:hover {
+    background-image: var(--brand-gradient);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quantum-site .marquee-track,
+  .contents-panel .contents-navigation > *,
+  .contents-panel .contents-panel-footer {
+    animation: none;
+  }
+}

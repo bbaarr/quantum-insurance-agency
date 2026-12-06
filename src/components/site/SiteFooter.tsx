@@ -47,6 +47,8 @@ export default function SiteFooter() {
         <Link href="/accessibility">הצהרת נגישות</Link>
       </nav>
 
+      <p aria-hidden="true" className="content-shell footer-wordmark">QUANTUM</p>
+
       <div className="content-shell footer-base">
         <p>{companyName}</p>
       </div>

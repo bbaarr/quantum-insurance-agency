@@ -40,6 +40,21 @@ const approachSteps = [
   },
 ];
 
+/** Decorative ticker under the hero (hidden from screen readers; the same areas are listed below). */
+const marqueeItems = [
+  "ביטוח עסקי",
+  "סייבר",
+  "דירקטורים ונושאי משרה",
+  "ביטוח בריאות",
+  "ביטוח חיים",
+  "פנסיה",
+  "גמל והשתלמות",
+  "תכנון פיננסי",
+  "תכנון פרישה",
+  "ביטוח אלמנטרי",
+  "נסיעות לחו״ל",
+];
+
 export default function Home() {
   return (
     <SiteFrame sections={homeSections}>
@@ -61,13 +76,24 @@ export default function Home() {
             <br />
             כל הפתרונות
             <br />
-            כתובת אחת
+            <span className="hero-accent">כתובת אחת</span>
           </h1>
           <p className="lead">
             מעטפת ביטוחית ופיננסית מקיפה לעסקים, לארגונים וללקוחות פרטיים. שילוב של מומחיות, ניסיון וגישה למגוון רחב של פתרונות בכל ענפי הביטוח, המאפשרים לנו להתאים לכל לקוח את המענה הנכון עבורו.
           </p>
         </div>
       </section>
+
+      <div aria-hidden="true" className="marquee">
+        <div className="marquee-track">
+          {[...marqueeItems, ...marqueeItems].map((item, index) => (
+            <span className="marquee-item" key={`${item}-${index}`}>
+              {item}
+              <span className="marquee-mark" />
+            </span>
+          ))}
+        </div>
+      </div>
 
       <section className="section intro-band" aria-labelledby="solutions-heading">
         <div className="content-shell">

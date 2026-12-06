@@ -148,6 +148,30 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
           });
         }
 
+        // Home hero photo settles in, then drifts slower than the page.
+        const heroPhoto = root.querySelector<HTMLElement>(".home-hero-image img");
+        if (heroPhoto) {
+          gsap.fromTo(heroPhoto, { scale: 1.14 }, { scale: 1.04, duration: 2.6, ease: EASE });
+          gsap.to(heroPhoto, {
+            yPercent: 8,
+            ease: "none",
+            scrollTrigger: { trigger: heroPhoto.closest("section") ?? heroPhoto, start: "top top", end: "bottom top", scrub: true },
+          });
+        }
+
+        // The big footer wordmark rises and opens its letter spacing as the footer arrives.
+        const wordmark = document.querySelector<HTMLElement>(".footer-wordmark");
+        if (wordmark) {
+          gsap.from(wordmark, {
+            yPercent: 35,
+            opacity: 0,
+            letterSpacing: "-0.02em",
+            duration: 1.6,
+            ease: EASE,
+            scrollTrigger: { trigger: wordmark, start: "top 95%", once: true },
+          });
+        }
+
         // Decorative logo marks move slower than the page for depth.
         gsap.utils
           .toArray<HTMLElement>("[data-parallax]", root)
@@ -195,10 +219,30 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
             return !groupSet.has(element);
           });
 
-        const revealTargets = [...singles, ...groupItems];
-        gsap.set(revealTargets, { opacity: 0, y: 40 });
+        // Section headings wipe up from a mask; everything else fades and rises.
+        const headings = singles.filter((element) => element.matches("h2"));
+        const headingSet = new Set(headings);
+        const risers = [...singles.filter((element) => !headingSet.has(element)), ...groupItems];
+        const revealTargets = [...headings, ...risers];
+        gsap.set(risers, { opacity: 0, y: 40 });
+        gsap.set(headings, { opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" });
 
-        ScrollTrigger.batch(revealTargets, {
+        ScrollTrigger.batch(headings, {
+          start: "top 88%",
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              clipPath: "inset(0 0 -15% 0)",
+              duration: 1.35,
+              ease: EASE,
+              stagger: 0.1,
+              overwrite: true,
+            }),
+        });
+
+        ScrollTrigger.batch(risers, {
           start: "top 90%",
           once: true,
           interval: 0.08,
@@ -335,7 +379,7 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
         const revealOnFocus = (event: FocusEvent) => {
           const target = event.target as HTMLElement;
           const pending = revealTargets.filter((element) => element.contains(target));
-          if (pending.length) gsap.to(pending, { opacity: 1, y: 0, duration: 0.2, overwrite: true });
+          if (pending.length) gsap.to(pending, { opacity: 1, y: 0, clipPath: "none", duration: 0.2, overwrite: true });
         };
         root.addEventListener("focusin", revealOnFocus);
 
