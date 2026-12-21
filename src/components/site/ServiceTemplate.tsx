@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowUpLeft, Check } from "lucide-react";
 import BrandMotif from "@/components/brand/BrandMotif";
 import QuantumMark from "@/components/brand/QuantumMark";
 import SiteFrame from "@/components/site/SiteFrame";
-import type { ServiceFaq, ServiceList } from "@/lib/site-content";
+import type { ServiceFaq, ServiceList, ServicePoint } from "@/lib/site-content";
 import "./service-template.css";
 
 /*
@@ -31,6 +31,22 @@ export interface ServiceTemplateProps {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+/** An item's paragraph plus any short sub-points under it. */
+function ItemBody({ item }: { item: ServicePoint }) {
+  return (
+    <>
+      {item.text ? <p>{item.text}</p> : null}
+      {item.points?.length ? (
+        <ul className="svc-points">
+          {item.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      ) : null}
+    </>
+  );
+}
 
 type BlockKind = "cards" | "statement" | "steps" | "checks";
 
@@ -82,7 +98,7 @@ function ServiceBlock({ list, index, id, tone }: { list: ServiceList; index: num
               <li className="svc-step" key={item.label ?? item.text}>
                 <span aria-hidden="true" className="svc-step-number">{pad(i + 1)}</span>
                 {item.label ? <h3>{item.label}</h3> : null}
-                <p>{item.text}</p>
+                <ItemBody item={item} />
               </li>
             ))}
           </ol>
@@ -97,7 +113,7 @@ function ServiceBlock({ list, index, id, tone }: { list: ServiceList; index: num
                 </span>
                 <div>
                   {item.label ? <h3>{item.label}</h3> : null}
-                  <p>{item.text}</p>
+                  <ItemBody item={item} />
                 </div>
               </li>
             ))}
@@ -110,7 +126,7 @@ function ServiceBlock({ list, index, id, tone }: { list: ServiceList; index: num
               <li className="svc-card" key={item.label ?? item.text}>
                 <span aria-hidden="true" className="svc-card-index">{pad(i + 1)}</span>
                 {item.label ? <h3>{item.label}</h3> : null}
-                <p>{item.text}</p>
+                <ItemBody item={item} />
                 {item.href ? (
                   <Link className="svc-card-link" href={item.href}>
                     למידע נוסף
