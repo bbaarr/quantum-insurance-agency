@@ -7,7 +7,8 @@ Cloudflare dashboard → Workers & Pages → the `quantum-insurance-agency` Work
 - Git repository: `bbaarr/quantum-insurance-agency`
 - Branch: `preview/standalone-hero-refresh`
 - Build command:
-  `npm install --no-save @opennextjs/cloudflare@latest wrangler@latest && npx opennextjs-cloudflare build`
+  `npm install --no-save @opennextjs/cloudflare@1.20.20 wrangler@4.171.0 && npx opennextjs-cloudflare build`
+  (pinned: newer adapter versions need Next.js 16.5.2 or later; raise both together)
 - Deploy command: `npx opennextjs-cloudflare deploy`
 
 The adapter is installed during the build (not listed in package.json) so the
