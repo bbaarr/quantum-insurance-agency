@@ -473,3 +473,15 @@
   font-size: 0.9rem;
   cursor: pointer;
 }
+
+/* Home hero layers: photo at the back, text always painted on top.
+   (iPhone Safari could draw the photo's dark fade over the text.) */
+.quantum-site .home-hero-image {
+  z-index: 0;
+}
+
+.quantum-site .home-hero-inner {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(0);
+}

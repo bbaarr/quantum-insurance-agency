@@ -122,14 +122,22 @@ export default function ScrollReveal({ children }: ScrollRevealProps) {
           const heroItems = HERO_SEQUENCE.flatMap((selector) =>
             gsap.utils.toArray<HTMLElement>(hero.querySelectorAll(selector)),
           );
+          // Phones only slide the text in: if a phone browser pauses the animation
+          // (in-app browsers, power saving), the text is still there to read.
+          const phone = window.matchMedia("(max-width: 680px)").matches;
           gsap.from(heroItems, {
-            opacity: 0,
+            ...(phone ? {} : { opacity: 0 }),
             y: 34,
             duration: 1.3,
             ease: EASE,
             stagger: 0.09,
             delay: 0.05,
           });
+          // Safety net: whatever happens to the animation, the hero text ends up shown.
+          const heroSafety = window.setTimeout(() => {
+            gsap.set(heroItems, { opacity: 1, y: 0 });
+          }, 3000);
+          window.addEventListener("pagehide", () => window.clearTimeout(heroSafety), { once: true });
 
           gsap.from(hero.querySelectorAll(".brand-motif"), {
             opacity: 0,
