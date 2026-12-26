@@ -411,4 +411,65 @@
   .quantum-site .cta-band p {
     font-size: 1rem;
   }
+
+  /* The Q shape stays behind the text and lighter, so it never covers a word. */
+  .quantum-site .cta-motif {
+    z-index: 0;
+    width: 13rem;
+    top: auto;
+    bottom: -4rem;
+    left: -6rem;
+    opacity: 0.35;
+  }
+
+  .quantum-site .cta-band-inner {
+    z-index: 1;
+  }
+}
+
+/* A field that the browser scrolls to (for example to show a missing value)
+   lands below the sticky header, not under it. */
+.quantum-site :is(input, textarea, select) {
+  scroll-margin-block: 6.5rem 6rem;
+}
+
+/* Accessibility panel: each option is a row with a real square tick box. */
+.quantum-site .accessibility-setting {
+  display: flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-control);
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.quantum-site .accessibility-setting:hover {
+  background: var(--brand-mist);
+}
+
+.quantum-site .accessibility-setting[aria-pressed="true"] {
+  border-color: var(--brand-ink);
+}
+
+.quantum-site .accessibility-check {
+  display: inline-block;
+  border-radius: 0.2rem;
+}
+
+.quantum-site .accessibility-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
 }

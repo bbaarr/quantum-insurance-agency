@@ -121,9 +121,33 @@
     background: var(--brand-ink-raised);
   }
 
-  /* The accessibility button sits just above the bar. */
+  /* On the contact page the bar has no main button: the icons share the row. */
+  .quantum-site .mobile-bar:not(:has(.mobile-bar-primary)) .mobile-bar-icon {
+    flex: 1;
+  }
+
+  /* The accessibility button moves up into the header, beside the menu
+     button, so it never sits on top of the page text. */
   .quantum-site .accessibility-widget {
-    bottom: calc(4.1rem + env(safe-area-inset-bottom) + 0.6rem);
+    top: 0.75rem;
+    right: auto;
+    bottom: auto;
+    left: calc(0.75rem + 2.8rem + 0.5rem);
+  }
+
+  .quantum-site .accessibility-widget > summary {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-color: var(--brand-line);
+    border-radius: var(--radius-control);
+  }
+
+  .quantum-site .accessibility-panel {
+    top: calc(100% + 0.6rem);
+    right: auto;
+    bottom: auto;
+    left: -3.3rem;
+    max-height: min(75svh, 36rem);
   }
 
   /* The last footer lines stay clear of the bar. */

@@ -788,6 +788,28 @@
     gap: 0.5rem;
   }
 
+  /* The tick sits in the corner so the text gets the card's full width. */
+  .svc-check {
+    position: relative;
+    display: block;
+  }
+
+  .svc-check-icon {
+    position: absolute;
+    top: 1.15rem;
+    inset-inline-end: 1.15rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .svc-check h3 {
+    padding-inline-end: 2.1rem;
+  }
+
+  .svc-check:not(:has(h3)) > div > p:first-child {
+    padding-inline-end: 2.1rem;
+  }
+
   .svc-closing-inner {
     flex-direction: column;
     align-items: stretch;
