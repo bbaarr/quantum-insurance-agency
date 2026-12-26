@@ -105,8 +105,12 @@
   animation: quantum-marquee 48s linear infinite;
 }
 
-.quantum-site .marquee:hover .marquee-track {
-  animation-play-state: paused;
+/* Pause on mouse hover only. On a phone a touch leaves the strip "hovered"
+   until the next tap elsewhere, which froze the strip. */
+@media (hover: hover) and (pointer: fine) {
+  .quantum-site .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 .quantum-site .marquee-item {
