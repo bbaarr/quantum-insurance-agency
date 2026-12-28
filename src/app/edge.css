@@ -95,13 +95,34 @@
   padding-block: 1.15rem;
   border-block: 1px solid var(--brand-line-on-ink);
   background: var(--brand-ink);
-  -webkit-mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 8%, var(--brand-ink) 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, var(--brand-ink) 8%, var(--brand-ink) 92%, transparent);
+}
+
+/* Soft fades at both ends. These are overlays, not a CSS mask: iPhone Safari
+   stops redrawing moving content inside a masked box, which froze the strip. */
+.quantum-site .marquee::before,
+.quantum-site .marquee::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  width: 8%;
+  pointer-events: none;
+}
+
+.quantum-site .marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--brand-ink), transparent);
+}
+
+.quantum-site .marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--brand-ink), transparent);
 }
 
 .quantum-site .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: quantum-marquee 48s linear infinite;
 }
 
@@ -137,8 +158,11 @@
 }
 
 @keyframes quantum-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(50%);
+    transform: translate3d(50%, 0, 0);
   }
 }
 
